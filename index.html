@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUH CNTT 2026–2027 · Ôn tập 6 môn (Mục tiêu 9+)</title>
+
+  <!-- KaTeX CDN (Math rendering) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Highlight.js CDN (C/C++ syntax highlighting) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --border: #e2e6ef;
+      --text: #182030;
+      --muted: #5a6578;
+      --primary: #2563eb;
+      --primary-soft: #eff4ff;
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-soft: #edfbf2;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fcd34d;
+      --code-bg: #0d1117;
+      --code-text: #e6edf3;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --primary: #58a6ff;
+      --primary-soft: #13233a;
+      --primary-hover: #79b8ff;
+      --success: #3fb950;
+      --success-soft: #0f2618;
+      --success-border: #238636;
+      --danger: #f85149;
+      --danger-soft: #2e1314;
+      --danger-border: #da3633;
+      --warning: #d29922;
+      --warning-soft: #2b2110;
+      --warning-border: #9e6a03;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Subject Tabs */
+    .subject-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .subject-tabs::-webkit-scrollbar { display: none; }
+
+    .subject-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .subject-tab:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .subject-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .tab-dot {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .subject-tab.active .tab-dot {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Subject Header Card */
+    .subject-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .subject-meta h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .pill.goal {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      text-align: center;
+      min-width: 68px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-val.good { color: var(--success); }
+    .stat-val.bad { color: var(--danger); }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .toggle-btn.danger-outline:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Main Panel Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Navigator */
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.12s;
+    }
+
+    .q-dot.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .q-dot.correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .q-dot.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .q-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
+
+    .q-code-wrap {
+      margin: 10px 0 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    pre code.hljs {
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+    .option-btn.correct .opt-key {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .option-btn.wrong .opt-key {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .explain-box.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    .explain-box.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .explain-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Difficulty badges & filter */
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .diff-1 {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .diff-2 {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .diff-3 {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .level-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .level-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .level-btn.l1.active { background: var(--success); border-color: var(--success); color: #fff; }
+    .level-btn.l2.active { background: var(--warning); border-color: var(--warning); color: #fff; }
+    .level-btn.l3.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Flashcard 3D */
+    .flashcard-scene {
+      perspective: 1200px;
+      width: 100%;
+      min-height: 270px;
+      margin: 10px 0 14px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .fc-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .fc-body {
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      margin: 14px 0;
+      line-height: 1.65;
+    }
+
+    .flashcard-back .fc-body {
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .fc-hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Theory & Tips */
+    .theory-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .theory-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface-2);
+    }
+
+    .theory-section h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theory-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .theory-section ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .theory-section li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 14.5px;
+    }
+
+    .tips-box {
+      border: 1px solid var(--warning-border);
+      background: var(--warning-soft);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .tips-box h3 {
+      margin: 0 0 8px;
+      color: var(--warning);
+      font-size: 15px;
+    }
+
+    .tips-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .tips-box li { margin-bottom: 5px; }
+
+    /* Code Lab (Kỹ thuật lập trình) */
+    .lab-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lab-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .lab-pill.done::after {
+      content: " ✓";
+      color: #86efac;
+    }
+    .lab-pill:not(.active).done {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .lab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lab-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    textarea.code-input, textarea.output-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--code-bg);
+      color: var(--code-text);
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea.code-input:focus, textarea.output-input:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.code-input { min-height: 210px; }
+    textarea.output-input { min-height: 120px; }
+
+    .expected-pre {
+      background: var(--code-bg);
+      color: #7ee787;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 120px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .diff-result {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .diff-header {
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .diff-header.pass {
+      background: var(--success-soft);
+      color: var(--success);
+      border-bottom: 1px solid var(--success-border);
+    }
+
+    .diff-header.fail {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-bottom: 1px solid var(--danger-border);
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--surface);
+    }
+
+    .diff-table th, .diff-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .diff-table th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+    }
+
+    .row-match { background: var(--success-soft); }
+    .row-miss { background: var(--danger-soft); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #182030;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 { margin: 0 0 8px; font-size: 17px; }
+    .modal p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .subject-hero { padding: 14px; }
+      .card { padding: 15px; }
+      .brand-sub { display: none; }
+      .mode-btn { padding: 7px 10px; font-size: 12.5px; }
+      .fc-body { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-badge">IUH</div>
+          <div style="min-width:0">
+            <div class="brand-title">Ôn tập CNTT · HK2 (2026–2027)</div>
+            <div class="brand-sub">6 môn trọng tâm · Mục tiêu 9.0+ mỗi môn</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+        </div>
+      </div>
+      <nav id="subjectTabs" class="subject-tabs" aria-label="Danh sách 6 môn học"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="subjectHero" class="subject-hero"></section>
+
+    <section class="mode-bar">
+      <div id="modeTabs" class="mode-tabs" role="tablist"></div>
+      <div id="filterRow" class="filter-row"></div>
+    </section>
+
+    <section id="workspace" class="card"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMsg">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn" type="button">Hủy</button>
+        <button id="modalOk" class="btn btn-primary" type="button">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DỮ LIỆU CÂU HỎI, FLASHCARD, LÝ THUYẾT, MẸO 9+ & BÀI LUYỆN CODE
+       -> Bạn chỉ cần thêm phần tử mới vào đúng mảng quiz / flashcards /
+          theory / codingLabs bên dưới.
+       -> Công thức toán: viết trong $...$ (inline) hoặc $$...$$ (block),
+          nhớ gõ 2 dấu gạch chéo (\\frac, \\boxed, \\det...) trong chuỗi JS.
+       ===================================================================== */
+    const DATA = {
+      htmt: {
+        shortName: "Hệ thống máy tính",
+        name: "Hệ thống máy tính",
+        code: "4203002137",
+        credits: "4 TC",
+        examNote: "Trắc nghiệm + Bài tập tính toán (bù 2, IEEE 754, mạch logic, Cache)",
+        quiz: [
+          {
+            id: "htmt-q1", level: 1, tag: "Biểu diễn số",
+            q: "Biểu diễn số nguyên có dấu $-13_{10}$ bằng phương pháp bù 2 trên thanh ghi 8 bit là:",
+            options: ["11110011", "11110010", "10001101", "11101101"],
+            answer: 0,
+            explain: "Bước 1: $13_{10} = 00001101_2$.<br>Bước 2: Đảo bit (bù 1): $11110010_2$.<br>Bước 3: Cộng 1 (bù 2): $11110010 + 1 = \\boxed{11110011_2}$.<br>Kiểm tra: $-128 + 64 + 32 + 16 + 2 + 1 = -13$."
+          },
+          {
+            id: "htmt-q2", level: 1, tag: "Phạm vi bù 2",
+            q: "Với thanh ghi $n = 8$ bit biểu diễn số nguyên có dấu theo chuẩn bù 2, dải giá trị biểu diễn được là:",
+            options: ["Từ $-127$ đến $+127$", "Từ $-128$ đến $+127$", "Từ $0$ đến $255$", "Từ $-128$ đến $+128$"],
+            answer: 1,
+            explain: "Công thức tổng quát: $\\boxed{[-2^{n-1},\\; 2^{n-1}-1]}$. Với $n=8$: $[-128, +127]$."
+          },
+          {
+            id: "htmt-q3", level: 1, tag: "Đại số Boole",
+            q: "Theo định lý De Morgan, biểu thức $\\overline{A + B}$ tương đương với:",
+            options: ["$\\overline{A} + \\overline{B}$", "$\\overline{A} \\cdot \\overline{B}$", "$A \\cdot \\overline{B}$", "$\\overline{A \\cdot B}$"],
+            answer: 1,
+            explain: "Định lý De Morgan: $\\boxed{\\overline{A + B} = \\overline{A}\\cdot\\overline{B}}$ và $\\boxed{\\overline{A \\cdot B} = \\overline{A} + \\overline{B}}$."
+          },
+          {
+            id: "htmt-q4", level: 1, tag: "Bộ nhớ & Kiến trúc",
+            q: "Trong kiến trúc Von Neumann, bộ nhớ nào có tốc độ truy xuất nhanh nhất và nằm gần ALU nhất?",
+            options: ["RAM (DRAM)", "Cache L3", "Thanh ghi (Registers)", "SSD NVMe"],
+            answer: 2,
+            explain: "Thứ tự tốc độ giảm dần: **Registers → Cache L1/L2/L3 → RAM → SSD/HDD**."
+          },
+          {
+            id: "htmt-q5", level: 2, tag: "Cộng số nhị phân",
+            q: "Trên thanh ghi 8 bit có dấu (bù 2), hiện tượng tràn số (Overflow) xảy ra khi nào?",
+            options: ["Khi cộng hai số trái dấu", "Khi có bit nhớ (Carry) ở MSB", "Khi cộng hai số cùng dấu nhưng kết quả lại trái dấu", "Khi kết quả bằng 0"],
+            answer: 2,
+            explain: "Tràn số có dấu (`OF=1`): (+) + (+) = (−), hoặc (−) + (−) = (+). Không nhầm với cờ nhớ `CF` dùng cho số không dấu."
+          },
+          {
+            id: "htmt-q6", level: 2, tag: "IEEE 754",
+            q: "Trong chuẩn số thực dấu phẩy động IEEE 754 độ chính xác đơn (32 bit), số bit cho Sign – Exponent – Mantissa lần lượt là:",
+            options: ["1 – 7 – 24", "1 – 8 – 23", "1 – 11 – 52", "2 – 8 – 22"],
+            answer: 1,
+            explain: "IEEE 754 **32-bit (single)**: 1 bit S, 8 bit E (bias 127), 23 bit M. Còn **64-bit (double)**: 1 – 11 – 52 (bias 1023)."
+          },
+          {
+            id: "htmt-q7", level: 2, tag: "Chuyển đổi hệ cơ số",
+            q: "Số thập lục phân `0x2F` tương đương với giá trị thập phân nào?",
+            options: ["45", "47", "48", "51"],
+            answer: 1,
+            explain: "$\\text{2F}_{16} = 2 \\times 16^1 + 15 \\times 16^0 = 32 + 15 = \\boxed{47_{10}}$."
+          },
+          {
+            id: "htmt-q8", level: 2, tag: "Địa chỉ hóa bộ nhớ",
+            q: "Một CPU có bus địa chỉ rộng $24$ bit, mỗi ô nhớ lưu 1 Byte. Dung lượng bộ nhớ tối đa địa chỉ hóa được là:",
+            options: ["$4\\text{ MB}$", "$8\\text{ MB}$", "$16\\text{ MB}$", "$32\\text{ MB}$"],
+            answer: 2,
+            explain: "Áp dụng $\\boxed{2^{24}\\text{ B} = 2^4 \\times 2^{20}\\text{ B} = 16\\text{ MB}}$."
+          },
+          {
+            id: "htmt-q9", level: 3, tag: "IEEE 754 ngược",
+            q: "Giá trị thập phân của số thực IEEE 754 (32-bit) có mã Hex `0xC0A00000` là:",
+            options: ["$-2.5$", "$-5.0$", "$+5.0$", "$-10.0$"],
+            answer: 1,
+            explain: "`C0A00000` $= 1100\\;0000\\;1010\\;0000\\dots_2$.<br>• $S = 1$ (âm).<br>• $E = 10000001_2 = 129 \\Rightarrow e = 129 - 127 = 2$.<br>• $M = 0100\\dots_2 \\Rightarrow 1.M = 1.25_{10}$.<br>Kết quả: $(-1)^1 \\times 1.25 \\times 2^2 = \\boxed{-5.0}$."
+          },
+          {
+            id: "htmt-q10", level: 3, tag: "Định luật Amdahl",
+            q: "Một chương trình có $80\\%$ thời gian chạy có thể tăng tốc gấp $4$ lần nhờ tối ưu song song. Theo định luật Amdahl, hệ số tăng tốc toàn cục là:",
+            options: ["$1.67\\times$", "$2.50\\times$", "$3.20\\times$", "$4.00\\times$"],
+            answer: 1,
+            explain: "$$\\text{Speedup} = \\frac{1}{(1 - f) + \\frac{f}{s}} = \\frac{1}{0.2 + \\frac{0.8}{4}} = \\frac{1}{0.4} = \\boxed{2.5\\times}$$"
+          },
+          {
+            id: "htmt-q11", level: 3, tag: "Cache Direct-Mapped",
+            q: "Địa chỉ bộ nhớ $32$ bit, Cache ánh xạ trực tiếp dung lượng $64\\text{ KB}$, kích thước mỗi block là $64\\text{ B}$. Số bit của trường **Tag – Index – Offset** lần lượt là:",
+            options: ["16 – 10 – 6", "18 – 8 – 6", "14 – 12 – 6", "16 – 8 – 8"],
+            answer: 0,
+            explain: "• Block size $= 64\\text{ B} = 2^6 \\Rightarrow \\text{Offset} = 6$ bit.<br>• Số dòng Cache $= \\frac{64\\text{ KB}}{64\\text{ B}} = 2^{10} \\Rightarrow \\text{Index} = 10$ bit.<br>• $\\text{Tag} = 32 - 10 - 6 = \\boxed{16}$ bit."
+          },
+          {
+            id: "htmt-q12", level: 3, tag: "Hiệu năng CPU",
+            q: "Một CPU chạy xung nhịp $2\\text{ GHz}$ thực thi chương trình gồm $10^9$ lệnh với $CPI = 1.5$. Thời gian thực thi CPU là:",
+            options: ["$0.50\\text{ s}$", "$0.75\\text{ s}$", "$1.33\\text{ s}$", "$1.50\\text{ s}$"],
+            answer: 1,
+            explain: "$$T_{\\text{CPU}} = \\frac{IC \\times CPI}{f} = \\frac{10^9 \\times 1.5}{2 \\times 10^9} = \\boxed{0.75\\text{ s}}$$"
+          }
+        ],
+        flashcards: [
+          {
+            id: "htmt-f1",
+            front: "Công thức đổi số âm sang bù 2 ($n$ bit)",
+            back: "1. Đổi $|x|$ sang nhị phân $n$ bit.<br>2. Đảo toàn bộ bit ($0\\leftrightarrow 1$) được bù 1.<br>3. Cộng thêm $1$ (bỏ nhớ nếu vượt $n$ bit).<br>$$\\boxed{-x \\equiv 2^n - x \\pmod{2^n}}$$"
+          },
+          {
+            id: "htmt-f2",
+            front: "Chuẩn số thực IEEE 754 (32-bit)",
+            back: "Cấu trúc: **1 bit S | 8 bit E | 23 bit M**, bias $= 127$.<br>$$\\boxed{V = (-1)^S \\times (1.M)_2 \\times 2^{E - 127}}$$"
+          },
+          {
+            id: "htmt-f3",
+            front: "Hai định lý De Morgan cốt lõi",
+            back: "$$\\boxed{\\overline{A+B} = \\overline{A}\\cdot\\overline{B}} \\qquad \\boxed{\\overline{A\\cdot B} = \\overline{A}+\\overline{B}}$$<br>Mẹo: *Bẻ gãy gạch ngang, đổi dấu phép toán.*"
+          },
+          {
+            id: "htmt-f4",
+            front: "Dung lượng bộ nhớ địa chỉ hóa",
+            back: "Với bus địa chỉ rộng $k$ bit (mỗi ô nhớ 1 Byte):<br>$$\\boxed{\\text{Dung lượng} = 2^k \\text{ Bytes}}$$<br>Nhớ nhanh: $2^{10}=1\\text{ KB}$, $2^{20}=1\\text{ MB}$, $2^{30}=1\\text{ GB}$."
+          },
+          {
+            id: "htmt-f5",
+            front: "Phân biệt cờ CF (Carry) và OF (Overflow)",
+            back: "• **CF = 1**: Tràn số **không dấu** (có nhớ/mượn ở MSB).<br>• **OF = 1**: Tràn số **có dấu** (cùng dấu cộng nhau ra trái dấu)."
+          },
+          {
+            id: "htmt-f6",
+            front: "Định luật Amdahl (Tăng tốc hệ thống)",
+            back: "Tỷ lệ được cải tiến là $f$, hệ số cải tiến là $s$:<br>$$\\boxed{\\text{Speedup} = \\frac{1}{(1-f) + \\frac{f}{s}}}$$"
+          },
+          {
+            id: "htmt-f7",
+            front: "Cấu trúc địa chỉ Cache Direct-Mapped",
+            back: "• `Offset` $= \\log_2(\\text{Block Size})$<br>• `Index` $= \\log_2(\\text{Số dòng Cache})$<br>• `Tag` $= \\text{Số bit địa chỉ} - \\text{Index} - \\text{Offset}$"
+          }
+        ],
+        theory: [
+          {
+            title: "Biểu diễn số & Số học nhị phân",
+            items: [
+              "Chuyển nhanh Nhị phân $\\leftrightarrow$ Hex: gom **4 bit** từ phải sang trái ($0\\text{–}9, A=10, \\dots, F=15$).",
+              "Chuyển nhanh Nhị phân $\\leftrightarrow$ Oct: gom **3 bit** từ phải sang trái.",
+              "Dải $n$ bit không dấu: $[0, 2^n - 1]$; có dấu bù 2: $[-2^{n-1}, 2^{n-1}-1]$."
+            ],
+            formula: "$$\\boxed{x_{\\text{bù 2}} = -b_{n-1}2^{n-1} + \\sum_{i=0}^{n-2} b_i 2^i}$$"
+          },
+          {
+            title: "Mạch logic số & Bìa Karnaugh",
+            items: [
+              "Cổng cơ bản: AND, OR, NOT, NAND, NOR, XOR ($A\\oplus B = A\\bar{B} + \\bar{A}B$).",
+              "Rút gọn Karnaugh: nhóm các ô `1` kề nhau (kể cả quấn biên) theo lũy thừa của 2 ($1,2,4,8,16$), chọn nhóm **lớn nhất và ít nhóm nhất**."
+            ]
+          },
+          {
+            title: "Kiến trúc CPU, Đường ống & Hiệu năng",
+            items: [
+              "Chu trình lệnh: **Fetch → Decode → Execute → Memory → Write-back**.",
+              "3 loại Hazard trong Pipeline: Structural (cấu trúc), Data (phụ thuộc dữ liệu), Control (rẽ nhánh)."
+            ],
+            formula: "$$\\boxed{T_{\\text{CPU}} = \\frac{IC \\times CPI}{f}} \\qquad \\boxed{\\text{Speedup} = \\frac{1}{(1-f)+f/s}}$$"
+          },
+          {
+            title: "Hệ thống bộ nhớ & Cache",
+            items: [
+              "Nguyên lý cục bộ (Locality): cục bộ thời gian (Temporal) và cục bộ không gian (Spatial).",
+              "Thời gian truy xuất trung bình (AMAT): $T_{\\text{avg}} = h\\cdot T_c + (1-h)\\cdot(T_c + T_m)$."
+            ]
+          }
+        ],
+        tips: [
+          "Tận dụng **Casio fx-580 (BASE-N)** kiểm tra lại ngay phép đổi DEC ↔ BIN ↔ HEX và cộng/trừ nhị phân.",
+          "Khi làm IEEE 754 ngược từ Hex, luôn đổi từng ký tự Hex sang đúng **4 bit nhị phân** rồi mới cắt 1 – 8 – 23.",
+          "Với bài Cache, đổi tất cả dung lượng về lũy thừa của 2 (`KB` = $2^{10}$, `MB` = $2^{20}$) để tránh nhầm số 0."
+        ]
+      },
+
+      ktct: {
+        shortName: "KTCT Mác - Lênin",
+        name: "Kinh tế chính trị Mác - Lênin",
+        code: "4203014165",
+        credits: "2 TC",
+        examNote: "Trắc nghiệm lý thuyết + Công thức tính m, m', p', tư bản",
+        quiz: [
+          {
+            id: "ktct-q1", level: 1, tag: "Hàng hóa",
+            q: "Hai thuộc tính cơ bản của hàng hóa theo C. Mác là gì?",
+            options: ["Giá trị sử dụng và giá cả", "Giá trị sử dụng và giá trị", "Lao động cụ thể và lao động trừu tượng", "Cung và cầu"],
+            answer: 1,
+            explain: "Hàng hóa có hai thuộc tính: **giá trị sử dụng** (do lao động cụ thể tạo ra) và **giá trị** (do lao động trừu tượng tạo ra)."
+          },
+          {
+            id: "ktct-q2", level: 1, tag: "Cơ cấu giá trị hàng hóa",
+            q: "Công thức biểu thị cơ cấu giá trị hàng hóa ($W$) theo Kinh tế chính trị Mác - Lênin là:",
+            options: ["$W = c + v$", "$W = c + v + m$", "$W = v + m$", "$W = \\frac{m}{c+v}$"],
+            answer: 1,
+            explain: "$c$: tư bản bất biến, $v$: tư bản khả biến, $m$: giá trị thặng dư. Giá trị mới là $(v + m)$."
+          },
+          {
+            id: "ktct-q3", level: 1, tag: "Quy luật kinh tế",
+            q: "Quy luật kinh tế cơ bản của sản xuất và lưu thông hàng hóa là:",
+            options: ["Quy luật giá trị thặng dư", "Quy luật giá trị", "Quy luật tích lũy tư bản", "Quy luật cạnh tranh"],
+            answer: 1,
+            explain: "**Quy luật giá trị** yêu cầu sản xuất và trao đổi hàng hóa dựa trên hao phí lao động xã hội cần thiết."
+          },
+          {
+            id: "ktct-q4", level: 1, tag: "Chức năng tiền tệ",
+            q: "Khi tiền được dùng để trả nợ, nộp thuế hoặc thanh toán mua chịu sau một thời gian, tiền thực hiện chức năng nào?",
+            options: ["Thước đo giá trị", "Phương tiện lưu thông", "Phương tiện cất trữ", "Phương tiện thanh toán"],
+            answer: 3,
+            explain: "Giao dịch không diễn ra đồng thời tiền – hàng (nợ, thuế, trả góp) thuộc chức năng **phương tiện thanh toán**."
+          },
+          {
+            id: "ktct-q5", level: 2, tag: "Tỷ suất m' và p'",
+            q: "Một tư bản đầu tư $c = 800$, $v = 200$, tạo ra $m = 300$. Tỷ suất giá trị thặng dư ($m'$) và tỷ suất lợi nhuận ($p'$) lần lượt là:",
+            options: ["$m' = 150\\%,\\; p' = 30\\%$", "$m' = 30\\%,\\; p' = 150\\%$", "$m' = 100\\%,\\; p' = 25\\%$", "$m' = 200\\%,\\; p' = 37.5\\%$"],
+            answer: 0,
+            explain: "$$m' = \\frac{m}{v}\\cdot 100\\% = \\frac{300}{200}\\cdot 100\\% = 150\\%$$<br>$$p' = \\frac{m}{c+v}\\cdot 100\\% = \\frac{300}{1000}\\cdot 100\\% = 30\\%$$"
+          },
+          {
+            id: "ktct-q6", level: 2, tag: "Giá trị thặng dư",
+            q: "Điểm giống nhau giữa giá trị thặng dư tuyệt đối và giá trị thặng dư tương đối là đều:",
+            options: ["Kéo dài ngày lao động vượt quá thời gian lao động cần thiết", "Tăng năng suất lao động xã hội", "Làm tăng tỷ suất giá trị thặng dư ($m'$)", "Giảm cường độ lao động của công nhân"],
+            answer: 2,
+            explain: "Cả hai phương pháp đều nhằm tăng thời gian lao động thặng dư so với thời gian tất yếu $\\Rightarrow$ đều làm **tăng $m'$**."
+          },
+          {
+            id: "ktct-q7", level: 2, tag: "Phân loại tư bản",
+            q: "Căn cứ để phân chia tư bản thành **tư bản bất biến ($c$)** và **tư bản khả biến ($v$)** là:",
+            options: ["Tốc độ chu chuyển của tư bản", "Vai trò trong quá trình tạo ra giá trị thặng dư", "Hình thức tồn tại hiện vật", "Thời gian thu hồi vốn"],
+            answer: 1,
+            explain: "Dựa vào **vai trò tạo $m$** $\\Rightarrow c, v$. Dựa vào **phương thức chu chuyển giá trị** $\\Rightarrow$ cố định và lưu động."
+          },
+          {
+            id: "ktct-q8", level: 2, tag: "Siêu ngạch vs Tương đối",
+            q: "Giá trị thặng dư **siêu ngạch** được xem là hình thức biến tướng của giá trị thặng dư tương đối vì cùng dựa vào:",
+            options: ["Kéo dài ngày lao động", "Tăng cường độ lao động", "Tăng năng suất lao động (cá biệt vs xã hội)", "Giảm tiền công danh nghĩa"],
+            answer: 2,
+            explain: "Tương đối dựa vào tăng **năng suất lao động xã hội**; siêu ngạch dựa vào tăng **năng suất lao động cá biệt** ở từng doanh nghiệp tiên phong."
+          },
+          {
+            id: "ktct-q9", level: 3, tag: "Bài toán tăng giảm $m'$",
+            q: "Ngày lao động $8$ giờ, ban đầu thời gian tất yếu $t = 4$ giờ và thặng dư $t' = 4$ giờ. Nếu doanh nghiệp kéo dài ngày lao động lên $10$ giờ mà giữ nguyên $t = 4$ giờ, thì $m'$ tăng thêm bao nhiêu phần trăm?",
+            options: ["Tăng $25\\%$", "Tăng $50\\%$", "Tăng $100\\%$", "Tăng $150\\%$"],
+            answer: 1,
+            explain: "• Ban đầu: $m'_1 = \\frac{t'_1}{t_1} = \\frac{4}{4} = 100\\%$.<br>• Sau: $t'_2 = 10 - 4 = 6$ giờ $\\Rightarrow m'_2 = \\frac{6}{4} = 150\\%$.<br>• Chênh lệch: $150\\% - 100\\% = \\boxed{50\\%}$."
+          },
+          {
+            id: "ktct-q10", level: 3, tag: "Cấu tạo hữu cơ $c/v$",
+            q: "Một nhà tư bản ứng trước $K = 900\\text{ triệu}$ với cấu tạo hữu cơ $c/v = 4/1$ và tỷ suất giá trị thặng dư $m' = 120\\%$. Khối lượng giá trị thặng dư ($m$) thu được là:",
+            options: ["$180\\text{ triệu}$", "$216\\text{ triệu}$", "$270\\text{ triệu}$", "$360\\text{ triệu}$"],
+            answer: 1,
+            explain: "Từ $c/v = 4/1$ và $c + v = 900 \\Rightarrow v = \\frac{900}{5} = 180$ triệu, $c = 720$ triệu.<br>$$m = m' \\cdot v = 1.2 \\times 180 = \\boxed{216\\text{ triệu}}$$"
+          },
+          {
+            id: "ktct-q11", level: 3, tag: "Chu chuyển tư bản",
+            q: "Tư bản ứng trước $1000$ gồm: máy móc ($c_1 = 600$, sử dụng 10 năm), nguyên liệu ($c_2 = 200$) và tiền lương ($v = 200$). Giả sử $c_2$ và $v$ quay $2$ vòng/năm. Tổng giá trị tư bản chu chuyển trong 1 năm là:",
+            options: ["$460$", "$860$", "$1000$", "$1400$"],
+            answer: 1,
+            explain: "• Khấu hao cố định/năm: $\\frac{600}{10} = 60$.<br>• Tư bản lưu động chu chuyển/năm: $(200 + 200) \\times 2 = 800$.<br>• Tổng: $60 + 800 = \\boxed{860}$."
+          },
+          {
+            id: "ktct-q12", level: 3, tag: "Lợi nhuận bình quân",
+            q: "Xu hướng **tỷ suất lợi nhuận bình quân ($\\bar{p}'$)** giảm xuống khi tích lũy tư bản tăng lên bắt nguồn chủ yếu từ:",
+            options: ["Tỷ suất giá trị thặng dư $m'$ giảm mạnh", "Cấu tạo hữu cơ của tư bản ($c/v$) ngày càng tăng", "Tốc độ chu chuyển của tư bản giảm về 0", "Giá cả thị trường luôn thấp hơn giá trị"],
+            answer: 1,
+            explain: "Ta có $p' = \\frac{m'}{(c/v) + 1}$. Khi $c/v$ tăng nhanh do tự động hóa (máy móc tăng mạnh so với lao động sống), nếu $m'$ tăng không kịp thì $p'$ có xu hướng giảm."
+          }
+        ],
+        flashcards: [
+          {
+            id: "ktct-f1",
+            front: "Bộ công thức Chương 3 (Giá trị thặng dư)",
+            back: "$$\\boxed{W = c + v + m} \\quad \\boxed{m' = \\frac{m}{v}\\cdot 100\\%}$$<br>$$\\boxed{M = m' \\cdot V} \\quad \\boxed{p' = \\frac{m}{c+v}\\cdot 100\\%}$$"
+          },
+          {
+            id: "ktct-f2",
+            front: "Tư bản bất biến ($c$) vs Tư bản khả biến ($v$)",
+            back: "• **$c$**: Máy móc, nhà xưởng, nguyên liệu — giá trị được bảo toàn, **không tăng thêm**.<br>• **$v$**: Tiền mua sức lao động — **nguồn gốc duy nhất** tạo ra giá trị thặng dư ($m$)."
+          },
+          {
+            id: "ktct-f3",
+            front: "Phân biệt Giá trị vs Giá cả",
+            back: "• **Giá trị**: Lao động xã hội kết tinh trong hàng hóa (trục xoay).<br>• **Giá cả**: Biểu hiện bằng tiền của giá trị, biến động lên xuống do **cung – cầu** và cạnh tranh."
+          },
+          {
+            id: "ktct-f4",
+            front: "Hai phương pháp sản xuất giá trị thặng dư",
+            back: "• **Tuyệt đối**: Kéo dài ngày lao động (hoặc tăng cường độ lao động).<br>• **Tương đối**: Rút ngắn thời gian tất yếu nhờ tăng năng suất lao động xã hội."
+          },
+          {
+            id: "ktct-f5",
+            front: "Công thức liên hệ $p'$ theo $m'$ và cấu tạo hữu cơ $c/v$",
+            back: "$$\\boxed{p' = \\frac{m'}{\\frac{c}{v} + 1}}$$<br>Suy ra $p'$ luôn **nhỏ hơn** $m'$ (khi $c > 0$)."
+          },
+          {
+            id: "ktct-f6",
+            front: "Tốc độ chu chuyển của tư bản ($n$)",
+            back: "$$\\boxed{n = \\frac{CH}{ch}}$$<br>$CH$: 1 năm (12 tháng); $ch$: thời gian 1 vòng chu chuyển."
+          },
+          {
+            id: "ktct-f7",
+            front: "Đặc trưng KTTT định hướng XHCN ở Việt Nam",
+            back: "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh; kinh tế nhà nước giữ vai trò chủ đạo; phân phối chủ yếu theo **kết quả lao động và hiệu quả kinh tế**."
+          }
+        ],
+        theory: [
+          {
+            title: "Chương 2: Hàng hóa, Thị trường & Quy luật giá trị",
+            items: [
+              "Lao động cụ thể $\\rightarrow$ **giá trị sử dụng**; lao động trừu tượng $\\rightarrow$ **giá trị**.",
+              "5 chức năng tiền tệ: Thước đo giá trị, Phương tiện lưu thông, Cất trữ, Thanh toán, Tiền tệ thế giới."
+            ]
+          },
+          {
+            title: "Chương 3: Giá trị thặng dư (Dạng bài tập ăn điểm 9+)",
+            items: [
+              "Giá trị mới $= v + m$. Tư bản ứng trước $K = c + v$.",
+              "Lưu ý tính **khấu hao cố định** = $\\frac{\\text{Nguyên giá}}{\\text{Số năm sử dụng}}$ khi tính chu chuyển năm."
+            ],
+            formula: "$$\\boxed{m' = \\frac{t'}{t}\\cdot 100\\% = \\frac{m}{v}\\cdot 100\\%} \\qquad \\boxed{p' = \\frac{m'}{(c/v)+1}}$$"
+          },
+          {
+            title: "Chương 4: Cạnh tranh & Độc quyền",
+            items: [
+              "Độc quyền sinh ra từ cạnh tranh tự do (tích tụ và tập trung sản xuất).",
+              "Các hình thức tổ chức độc quyền: Cartel → Syndicate → Trust → Consortium."
+            ]
+          },
+          {
+            title: "Chương 5–6: KTTT định hướng XHCN & Hội nhập",
+            items: [
+              "Chú trọng gắn tăng trưởng kinh tế với tiến bộ, công bằng xã hội trong từng bước phát triển.",
+              "CMCN 4.0 thúc đẩy chuyển đổi số, kinh tế tri thức và hội nhập kinh tế quốc tế sâu rộng."
+            ]
+          }
+        ],
+        tips: [
+          "Phân biệt kỹ câu chữ: **\"tăng thêm bao nhiêu %\"** (lấy $m'_2 - m'_1$) khác với **\"tăng lên thành bao nhiêu %\"** (chính là $m'_2$).",
+          "Trong bài tập $c/v = a/b$, luôn đặt $c = ak, v = bk$ rồi giải từ tổng $K = c + v$ để không nhầm mẫu số.",
+          "Ôn kỹ tiêu chí phân chia: *vai trò tạo $m$* ($c, v$) vs *phương thức chu chuyển* (cố định, lưu động)."
+        ]
+      },
+
+      knlv: {
+        shortName: "Kỹ năng LVN",
+        name: "Kỹ năng làm việc nhóm",
+        code: "4203003192",
+        credits: "2 TC",
+        examNote: "Trắc nghiệm tình huống + Đồ án/Thuyết trình nhóm",
+        quiz: [
+          {
+            id: "knlv-q1", level: 1, tag: "Mô hình Tuckman",
+            q: "Thứ tự đúng của 5 giai đoạn phát triển nhóm theo mô hình Bruce Tuckman là:",
+            options: [
+              "Forming → Norming → Storming → Performing → Adjourning",
+              "Forming → Storming → Norming → Performing → Adjourning",
+              "Storming → Forming → Norming → Performing → Adjourning",
+              "Forming → Performing → Storming → Norming → Adjourning"
+            ],
+            answer: 1,
+            explain: "Thứ tự chuẩn: **Forming → Storming → Norming → Performing → Adjourning**."
+          },
+          {
+            id: "knlv-q2", level: 1, tag: "Mục tiêu SMART",
+            q: "Trong nguyên tắc đặt mục tiêu nhóm **SMART**, chữ **R** đại diện cho:",
+            options: ["Rapid (Nhanh chóng)", "Relevant / Realistic (Liên quan / Thực tế)", "Repeated (Lặp lại)", "Random (Ngẫu nhiên)"],
+            answer: 1,
+            explain: "SMART: **S**pecific, **M**easurable, **A**chievable, **R**elevant/Realistic, **T**ime-bound."
+          },
+          {
+            id: "knlv-q3", level: 1, tag: "Kỹ thuật Brainstorming",
+            q: "Nguyên tắc quan trọng nhất trong phiên **Brainstorming** tìm ý tưởng là:",
+            options: ["Phê bình ngay ý tưởng thiếu thực tế", "Chỉ trưởng nhóm phát biểu trước", "Tạm hoãn đánh giá/phê phán, khuyến khích số lượng tối đa", "Mỗi người chỉ nêu 1 ý tưởng"],
+            answer: 2,
+            explain: "Không phán xét ở giai đoạn phát tán giúp mở rộng không gian sáng tạo trước khi sàng lọc."
+          },
+          {
+            id: "knlv-q4", level: 1, tag: "Ma trận Eisenhower",
+            q: "Một công việc **Quan trọng nhưng KHÔNG khẩn cấp** (ví dụ ôn tập thi sớm 2 tuần) nên xử lý theo cách nào?",
+            options: ["Làm ngay lập tức", "Lên lịch thực hiện chủ động", "Giao cho người khác", "Loại bỏ hoàn toàn"],
+            answer: 1,
+            explain: "Ô số 2 (Quan trọng & Không khẩn cấp) là ô hiệu quả nhất để đạt điểm 9+ → **Lên lịch (Schedule)**."
+          },
+          {
+            id: "knlv-q5", level: 2, tag: "Giải quyết xung đột",
+            q: "Theo Thomas–Kilmann, phong cách giải quyết xung đột nào hướng đến giải pháp **Win–Win** (hợp tác, quan tâm cao cả hai bên)?",
+            options: ["Avoiding (Né tránh)", "Competing (Cạnh tranh)", "Collaborating (Hợp tác)", "Accommodating (Nhượng bộ)"],
+            answer: 2,
+            explain: "**Collaborating** có cả tính quyết đoán và hợp tác cao, tối ưu kết quả lâu dài cho cả hai bên."
+          },
+          {
+            id: "knlv-q6", level: 2, tag: "Vai trò Belbin",
+            q: "Thành viên có thế mạnh sáng tạo ý tưởng đột phá nhưng đôi khi thiếu chi tiết thuộc vai trò Belbin nào?",
+            options: ["Implementer", "Plant", "Completer Finisher", "Monitor Evaluator"],
+            answer: 1,
+            explain: "**Plant** thuộc nhóm Tư duy: rất sáng tạo nhưng cần Completer Finisher/Implementer hỗ trợ chi tiết."
+          },
+          {
+            id: "knlv-q7", level: 2, tag: "Ma trận RACI",
+            q: "Trong một đầu việc đồ án, **chữ A (Accountable)** trong ma trận RACI có ý nghĩa và nguyên tắc gì?",
+            options: [
+              "Càng nhiều người giữ chữ A càng tốt",
+              "Chỉ nên có đúng 1 người chịu trách nhiệm cuối cùng về kết quả",
+              "Chỉ nhận thông báo qua email khi xong việc",
+              "Không cần liên quan đến deadline"
+            ],
+            answer: 1,
+            explain: "Nguyên tắc vàng của RACI: mỗi đầu việc chỉ có **duy nhất 1 chữ A (Accountable)** để tránh đùn đẩy trách nhiệm."
+          },
+          {
+            id: "knlv-q8", level: 2, tag: "Giao tiếp nhóm",
+            q: "Khi một thành viên trễ deadline làm ảnh hưởng tiến độ chung, cách phản hồi hiệu quả nhất của trưởng nhóm là:",
+            options: [
+              "Chỉ trích công khai trước toàn nhóm",
+              "Im lặng tự làm thay để giữ hòa khí",
+              "Trao đổi riêng theo cấu trúc \"I-statement\", nêu rõ tác động và thống nhất deadline mới",
+              "Loại ngay khỏi danh sách nhóm"
+            ],
+            answer: 2,
+            explain: "Phản hồi xây dựng tập trung vào **hành vi và tác động công việc**, không công kích cá nhân."
+          },
+          {
+            id: "knlv-q9", level: 3, tag: "Hiện tượng Groupthink",
+            q: "Trong phiên họp thiết kế hệ thống, cả nhóm đồng ý nhanh chóng với phương án đầu tiên của trưởng nhóm mà không ai dám phản biện dù có lỗi bảo mật rõ ràng. Đây là hiện tượng gì và cách khắc phục tốt nhất?",
+            options: [
+              "Social Loafing → giao thêm bài tập",
+              "Groupthink (Tư duy nhóm) → chỉ định người đóng vai \"luật sư của quỷ\" (Devil's Advocate) phản biện độc lập",
+              "Norming → kết thúc họp sớm",
+              "Burnout → nghỉ giải lao 1 tuần"
+            ],
+            answer: 1,
+            explain: "**Groupthink** xảy ra khi áp lực đồng thuận đè bẹp phản biện. Giải pháp hiệu quả: chỉ định vai **Devil's Advocate** hoặc thu thập ý kiến ẩn danh trước khi thảo luận."
+          },
+          {
+            id: "knlv-q10", level: 3, tag: "Social Loafing",
+            q: "Tình huống thành viên \"ăn theo\" (Social Loafing) trong đồ án 6 người thường giảm mạnh nhất khi áp dụng biện pháp nào?",
+            options: [
+              "Chấm chung 1 điểm duy nhất không đánh giá cá nhân",
+              "Tăng quy mô nhóm lên 10 người",
+              "Chia nhỏ task có đầu ra đo lường được + đánh giá chéo minh bạch theo commit/minh chứng",
+              "Để trưởng nhóm tự code 100%"
+            ],
+            answer: 2,
+            explain: "Social Loafing sinh ra khi đóng góp cá nhân bị hòa tan. Khắc phục bằng **trách nhiệm cá nhân rõ ràng (individual accountability)** + minh chứng tiến độ."
+          },
+          {
+            id: "knlv-q11", level: 3, tag: "Xung đột nhiệm vụ vs cá nhân",
+            q: "Nhận định nào đúng nhất về **xung đột nhiệm vụ (Task Conflict)** và **xung đột quan hệ (Relationship Conflict)** trong nhóm CNTT hiệu suất cao?",
+            options: [
+              "Mọi loại xung đột đều luôn phá hỏng hiệu suất nhóm",
+              "Xung đột nhiệm vụ ở mức vừa phải thúc đẩy sáng tạo, còn xung đột quan hệ thường làm giảm hiệu suất",
+              "Xung đột quan hệ giúp nhóm code nhanh hơn",
+              "Trưởng nhóm phải dập tắt ngay mọi tranh luận kỹ thuật"
+            ],
+            answer: 1,
+            explain: "Tranh luận về **giải pháp/kỹ thuật (Task Conflict)** giúp sản phẩm tốt hơn miễn là giữ được tôn trọng cá nhân, tránh leo thang thành **Relationship Conflict**."
+          },
+          {
+            id: "knlv-q12", level: 3, tag: "Họp Agile/Scrum",
+            q: "Một buổi **Daily Stand-up** hiệu quả trong dự án nhóm phần mềm thường kéo dài tối đa 15 phút và xoay quanh 3 câu hỏi nào?",
+            options: [
+              "Ai làm sai hôm qua? Ai sẽ bị trừ điểm? Khi nào nghỉ?",
+              "Hôm qua đã làm gì? Hôm nay sẽ làm gì? Đang gặp trở ngại (blocker) nào?",
+              "Đọc lại toàn bộ code từng dòng, sửa bug ngay tại chỗ, viết slide thuyết trình",
+              "Báo cáo tài chính, phân chia lịch ăn uống, bình chọn nhóm trưởng"
+            ],
+            answer: 1,
+            explain: "3 câu hỏi chuẩn Agile/Scrum giúp đồng bộ tiến độ nhanh và tháo gỡ **blocker** sớm mà không làm gián đoạn thời gian code."
+          }
+        ],
+        flashcards: [
+          {
+            id: "knlv-f1",
+            front: "5 giai đoạn Tuckman",
+            back: "1. **Forming** (Hình thành)<br>2. **Storming** (Xung đột)<br>3. **Norming** (Chuẩn mực)<br>4. **Performing** (Hiệu suất cao)<br>5. **Adjourning** (Kết thúc)"
+          },
+          {
+            id: "knlv-f2",
+            front: "5 chữ cái nguyên tắc SMART",
+            back: "**S**pecific · **M**easurable · **A**chievable · **R**elevant · **T**ime-bound."
+          },
+          {
+            id: "knlv-f3",
+            front: "5 phong cách Thomas–Kilmann",
+            back: "• **Competing** (Win–Lose)<br>• **Accommodating** (Lose–Win)<br>• **Avoiding** (Lose–Lose)<br>• **Compromising** (50/50)<br>• **Collaborating** (Win–Win)"
+          },
+          {
+            id: "knlv-f4",
+            front: "Mô hình phản hồi SBI (Situation–Behavior–Impact)",
+            back: "• **S**: Nêu tình huống cụ thể.<br>• **B**: Mô tả hành vi quan sát được (không phán xét).<br>• **I**: Nêu tác động đến nhóm/tiến độ."
+          },
+          {
+            id: "knlv-f5",
+            front: "Ma trận RACI (Phân công đồ án)",
+            back: "**R**esponsible (Làm) · **A**ccountable (Chịu trách nhiệm chính — **duy nhất 1**) · **C**onsulted (Tham vấn) · **I**nformed (Báo tin)."
+          },
+          {
+            id: "knlv-f6",
+            front: "Groupthink vs Social Loafing",
+            back: "• **Groupthink**: Cả nhóm vội đồng thuận, thiếu phản biện.<br>• **Social Loafing**: Có thành viên ỷ lại, giảm nỗ lực khi làm chung."
+          },
+          {
+            id: "knlv-f7",
+            front: "Ma trận Eisenhower",
+            back: "1. Quan trọng & Khẩn cấp → **Làm ngay**<br>2. Quan trọng & Không khẩn cấp → **Lên lịch**<br>3. Không quan trọng & Khẩn cấp → **Giao việc**<br>4. Không quan trọng & Không khẩn cấp → **Loại bỏ**"
+          }
+        ],
+        theory: [
+          {
+            title: "Nền tảng làm việc nhóm & Vai trò",
+            items: [
+              "Hiểu đúng 9 vai trò Belbin (3 nhóm: Hành động, Con người, Tư duy) để cân bằng đội hình.",
+              "Tách bạch **Task Conflict** (lành mạnh) và **Relationship Conflict** (cần hạ nhiệt sớm)."
+            ]
+          },
+          {
+            title: "Tổ chức cuộc họp & Quản lý tiến độ",
+            items: [
+              "Trước họp: gửi **Agenda** trước 24h. Sau họp: gửi **Meeting Minutes** có rõ người phụ trách + deadline.",
+              "Quản trị dự án CNTT thực chiến: kết hợp bảng **Kanban/Trello** (To Do → Doing → Review → Done) và Daily Stand-up."
+            ]
+          },
+          {
+            title: "Giao tiếp & Xử lý phản hồi",
+            items: [
+              "Lắng nghe chủ động (Active Listening): không ngắt lời, paraphrase để xác nhận đúng ý.",
+              "Dùng mô hình **SBI** + \"I-statement\" khi góp ý thành viên trễ tiến độ."
+            ]
+          },
+          {
+            title: "Phòng tránh bẫy tâm lý nhóm & Đạt 9+ đồ án",
+            items: [
+              "Chống **Groupthink** bằng vai Devil's Advocate; chống **Social Loafing** bằng minh chứng commit/log công việc.",
+              "Thuyết trình có cấu trúc rõ: Hook mở đầu → Kiến trúc/Nội dung → Demo thực tế → Tổng kết & Q&A."
+            ]
+          }
+        ],
+        tips: [
+          "Câu hỏi tình huống: loại ngay đáp án **đổ lỗi, độc đoán, né tránh hoặc làm thay 100%**.",
+          "Đồ án điểm 9+: luôn đính kèm **bảng RACI, biên bản họp có ngày giờ, và lịch sử đóng góp**.",
+          "Học thuộc thứ tự tiếng Anh của Tuckman (**F → S → N → P → A**) và quy tắc **duy nhất 1 chữ A** trong RACI."
+        ]
+      },
+
+      ktlt: {
+        shortName: "Kỹ thuật lập trình",
+        name: "Kỹ thuật lập trình",
+        code: "4203000941",
+        credits: "3 TC",
+        examNote: "Thực hành C/C++ + Trace code + Con trỏ/Đệ quy/Struct/File",
+        quiz: [
+          {
+            id: "ktlt-q1", level: 1, tag: "Con trỏ cơ bản",
+            q: "Kết quả in ra màn hình của đoạn code C++ sau là gì?",
+            code: `int a = 10;
+int *p = &a;
+*p = *p + 5;
+cout << a << " " << *p;`,
+            options: ["10 15", "15 15", "15 10", "Lỗi biên dịch"],
+            answer: 1,
+            explain: "`p` trỏ trực tiếp tới `a`. `*p = *p + 5` sửa `a` thành `15`, nên cả `a` và `*p` đều bằng **15**."
+          },
+          {
+            id: "ktlt-q2", level: 1, tag: "Mảng & Con trỏ",
+            q: "Cho mảng `int arr[] = {2, 5, 8, 11};`. Biểu thức `*(arr + 2)` có giá trị là:",
+            options: ["5", "8", "11", "4"],
+            answer: 1,
+            explain: "`*(arr + 2) == arr[2] == 8`."
+          },
+          {
+            id: "ktlt-q3", level: 1, tag: "Chuỗi C-string",
+            q: "Chuỗi `char s[] = \"IUH\";` chiếm tối thiểu bao nhiêu byte bộ nhớ?",
+            options: ["3 byte", "4 byte", "6 byte", "8 byte"],
+            answer: 1,
+            explain: "Gồm `'I'`, `'U'`, `'H'` và ký tự kết thúc chuỗi `'\\0'` $\\rightarrow$ **4 byte**."
+          },
+          {
+            id: "ktlt-q4", level: 1, tag: "Cấp phát động",
+            q: "Khi cấp phát mảng động bằng `int *a = new int[n];`, lệnh giải phóng đúng chuẩn trong C++ là:",
+            options: ["free(a);", "delete a;", "delete[] a;", "clear(a);"],
+            answer: 2,
+            explain: "`new[]` bắt buộc đi cặp với **`delete[] a;`** để tránh memory leak."
+          },
+          {
+            id: "ktlt-q5", level: 2, tag: "Đệ quy",
+            q: "Hàm đệ quy dưới đây trả về bao nhiêu khi gọi `f(4)`?",
+            code: `int f(int n) {
+    if (n <= 1) return 1;
+    return n + f(n - 1);
+}`,
+            options: ["6", "9", "10", "24"],
+            answer: 2,
+            explain: "$4 + 3 + 2 + 1 = \\boxed{10}$."
+          },
+          {
+            id: "ktlt-q6", level: 2, tag: "Tham trị vs Tham chiếu",
+            q: "Giá trị in ra của đoạn code sau là:",
+            code: `void doi(int x, int &y) {
+    x += 3;
+    y += 3;
+}
+int main() {
+    int a = 4, b = 4;
+    doi(a, b);
+    cout << a << " " << b;
+}`,
+            options: ["4 4", "7 7", "4 7", "7 4"],
+            answer: 2,
+            explain: "`x` là tham trị (không đổi `a`), `y` là tham chiếu (đổi trực tiếp `b`) $\\rightarrow$ **`4 7`**."
+          },
+          {
+            id: "ktlt-q7", level: 2, tag: "Trace toán tử ++",
+            q: "Kết quả in ra của đoạn code sau là gì?",
+            code: `int x = 5;
+int y = x++ + ++x;
+cout << y;`,
+            options: ["10", "11", "12", "13"],
+            answer: 2,
+            explain: "Theo thứ tự minh họa phổ biến trên GCC: `x++` lấy `5` (rồi `x` thành `6`), sau đó `++x` tăng `x` lên `7` rồi lấy `7` $\\Rightarrow 5 + 7 = 12$. (Lưu ý thực tế chuẩn C++ coi đây là *undefined behavior*, **không nên viết trong code thật** — chỉ biết để nhận diện bẫy đề thi!)"
+          },
+          {
+            id: "ktlt-q8", level: 2, tag: "Truy cập Struct qua con trỏ",
+            q: "Cho `struct SV { float diem; }; SV a = {8.5}; SV *p = &a;`. Cách viết nào truy cập **SAI**?",
+            options: ["a.diem", "p->diem", "(*p).diem", "*p.diem"],
+            answer: 3,
+            explain: "Toán tử `.` có độ ưu tiên **cao hơn** `*`, nên `*p.diem` bị hiểu là `*(p.diem)` $\\rightarrow$ **lỗi biên dịch**. Phải viết `(*p).diem` hoặc `p->diem`."
+          },
+          {
+            id: "ktlt-q9", level: 3, tag: "Con trỏ & Dịch địa chỉ",
+            q: "Kết quả in ra của đoạn code C++ sau là:",
+            code: `int a[] = {10, 20, 30, 40};
+int *p = a + 1;
+cout << *(p + 2) - p[-1];`,
+            options: ["10", "20", "30", "40"],
+            answer: 2,
+            explain: "`p` trỏ vào `a[1] = 20`.<br>• `*(p + 2)` trỏ `a[3] = 40`.<br>• `p[-1]` trỏ `a[0] = 10`.<br>Kết quả: $40 - 10 = \\boxed{30}$."
+          },
+          {
+            id: "ktlt-q10", level: 3, tag: "Đệ quy nhị phân",
+            q: "Cho hàm `int g(int n)` bên dưới. Số lần hàm `g` được gọi (tính cả lần đầu) khi chạy `g(4)` là:",
+            code: `int g(int n) {
+    if (n <= 1) return n;
+    return g(n - 1) + g(n - 2);
+}`,
+            options: ["5 lần", "7 lần", "9 lần", "11 lần"],
+            answer: 2,
+            explain: "Cây đệ quy: `g(4)` gọi `g(3)` và `g(2)` → `g(3)` gọi `g(2), g(1)` → mỗi `g(2)` gọi `g(1), g(0)`. Đếm từng lời gọi trên cây đệ quy: `g(4)`[1], `g(3)`[2], `g(2)`[3], `g(1)`[4], `g(0)`[5], `g(1)`[6], `g(2)`[7], `g(1)`[8], `g(0)`[9] $\Rightarrow$ tổng **9 lần**."
+          },
+          {
+            id: "ktlt-q11", level: 3, tag: "Độ phức tạp thuật toán",
+            q: "Đoạn vòng lặp lồng nhau dưới đây có độ phức tạp thời gian theo ký hiệu Big-O là:",
+            code: `for (int i = 1; i < n; i *= 2)
+    for (int j = 0; j < n; j++)
+        sum++;`,
+            options: ["$O(n)$", "$O(n \\log n)$", "$O(n^2)$", "$O(\\log^2 n)$"],
+            answer: 1,
+            explain: "Vòng ngoài nhân đôi `i *= 2` chạy $\\log_2 n$ lần. Vòng trong chạy $n$ lần. Tổng: $\\boxed{O(n \\log n)}$."
+          },
+          {
+            id: "ktlt-q12", level: 3, tag: "Đọc/Ghi File & Buffer",
+            q: "Vì sao khi dùng `cin >> n;` ngay trước `getline(cin, hoten);` thì chuỗi `hoten` thường bị rỗng?",
+            options: [
+              "Do `getline` không hỗ trợ kiểu `string`",
+              "Do ký tự xuống dòng `'\\n'` còn dư trong bộ đệm sau `cin >> n` bị `getline` đọc mất",
+              "Do thiếu thư viện `<cmath>`",
+              "Do biến `n` chưa được cấp phát động"
+            ],
+            answer: 1,
+            explain: "Khắc phục bằng cách đặt **`cin.ignore();`** (hoặc `cin >> ws;`) trước `getline(cin, hoten);`."
+          }
+        ],
+        flashcards: [
+          {
+            id: "ktlt-f1",
+            front: "Toán tử con trỏ `&` và `*`",
+            back: "• `&x`: Lấy **địa chỉ** của biến `x`.<br>• `*p`: Truy cập **giá trị** tại địa chỉ `p` đang giữ.<br>• Luôn khởi tạo `nullptr` nếu chưa gán."
+          },
+          {
+            id: "ktlt-f2",
+            front: "2 thành phần bắt buộc của hàm Đệ quy",
+            back: "1. **Base case** (điều kiện dừng).<br>2. **Recursive step** (bước đệ quy thu nhỏ bài toán)."
+          },
+          {
+            id: "ktlt-f3",
+            front: "Cấp phát động C vs C++",
+            back: "• C: `malloc/calloc` đi với `free(p);`<br>• C++: `new` đi với `delete p;`<br>• Mảng C++: `new int[n]` đi với **`delete[] p;`**"
+          },
+          {
+            id: "ktlt-f4",
+            front: "Truy cập thành viên `struct`",
+            back: "• Biến thường: `sv.diem`<br>• Con trỏ `p`: **`p->diem`** hoặc `(*p).diem` (không viết `*p.diem`)."
+          },
+          {
+            id: "ktlt-f5",
+            front: "Sửa lỗi `getline` bị trôi dòng",
+            back: "Sau `cin >> n;`, gọi **`cin.ignore();`** hoặc `getline(cin >> ws, s);`."
+          },
+          {
+            id: "ktlt-f6",
+            front: "Kỹ thuật Two Pointers (Đảo mảng tại chỗ)",
+            back: "Dùng `int l = 0, r = n - 1;`<br>`while (l < r) { swap(a[l], a[r]); l++; r--; }`<br>Độ phức tạp: $O(n)$ thời gian, $O(1)$ bộ nhớ phụ."
+          },
+          {
+            id: "ktlt-f7",
+            front: "Độ phức tạp thuật toán phổ biến",
+            back: "• Tuyến tính: $O(n)$<br>• Nhị phân (đã sort): $O(\\log n)$<br>• Merge/Quick Sort: $O(n\\log n)$<br>• Bubble/Selection Sort: $O(n^2)$"
+          }
+        ],
+        theory: [
+          {
+            title: "Con trỏ, Mảng 1D/2D & Tham chiếu",
+            items: [
+              "Dùng `const T &x` khi truyền struct/vector lớn chỉ để đọc (nhanh và an toàn).",
+              "Con trỏ cộng/trừ `p + k` tự động dịch đi `k * sizeof(T)` byte."
+            ]
+          },
+          {
+            title: "Chuỗi ký tự & Xử lý File",
+            items: [
+              "C-string luôn kết thúc bằng `'\\0'`; `strlen` trả độ dài không tính `'\\0'`.",
+              "Luôn kiểm tra `if (!fin.is_open())` trước khi đọc file."
+            ]
+          },
+          {
+            title: "Đệ quy & Tối ưu bằng Memoization",
+            items: [
+              "Fibonacci đệ quy thuần tốn $O(2^n)$, nhưng lưu mảng nhớ `memo[]` giảm xuống $O(n)$.",
+              "Tránh viết nhiều phép `++`/`--` trên cùng một biến trong một biểu thức."
+            ]
+          },
+          {
+            title: "Trace code theo bảng biến (Tránh sai sót khi thi)",
+            items: [
+              "Kẻ cột `i | sum | a[i]` với vòng lặp và cây gọi hàm với đệ quy.",
+              "Chú ý phép chia nguyên `5 / 2 == 2` khác `5.0 / 2 == 2.5`."
+            ]
+          }
+        ],
+        tips: [
+          "Luôn test **3 case biên**: `n = 0/1`, mảng toàn số âm, và phần tử trùng nhau.",
+          "Khi thi thực hành, format xuất phải **khớp từng dấu cách và xuống dòng**.",
+          "Luyện đủ 7 bài **Cơ bản → Khó 9+** trong tab **Luyện code C/C++**."
+        ],
+        codingLabs: [
+          {
+            id: "lab-1", level: 1, title: "Bài 1: Tổng & Đếm số chẵn",
+            prompt: "Cho mảng `a[] = {3, 8, 5, 12, 7, 4}` (`n = 6`). Viết chương trình C++ in ra 2 dòng:<br>• Dòng 1: `Tong chan: <giá trị>`<br>• Dòng 2: `So luong: <giá trị>`",
+            expectedOutput: "Tong chan: 24\nSo luong: 3",
+            starterCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int a[] = {3, 8, 5, 12, 7, 4};
+    int n = 6, sum = 0, cnt = 0;
+    // Viết vòng lặp duyệt mảng, cộng số chẵn và đếm tại đây
+    cout << "Tong chan: " << sum << endl;
+    cout << "So luong: " << cnt;
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int a[] = {3, 8, 5, 12, 7, 4};
+    int n = 6, sum = 0, cnt = 0;
+    for (int i = 0; i < n; i++) {
+        if (a[i] % 2 == 0) {
+            sum += a[i];
+            cnt++;
+        }
+    }
+    cout << "Tong chan: " << sum << endl;
+    cout << "So luong: " << cnt;
+    return 0;
+}`
+          },
+          {
+            id: "lab-2", level: 1, title: "Bài 2: Đệ quy tính giai thừa",
+            prompt: "Viết hàm đệ quy `long long gt(int n)` và in bảng giai thừa từ `n = 1` đến `n = 5` theo định dạng `i! = kết_quả`.",
+            expectedOutput: "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120",
+            starterCode: `#include <iostream>
+using namespace std;
+
+long long gt(int n) {
+    if (n <= 1) return 1;
+    return n * gt(n - 1);
+}
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        cout << i << "! = " << gt(i) << endl;
+    }
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+long long gt(int n) {
+    if (n <= 1) return 1;
+    return n * gt(n - 1);
+}
+
+int main() {
+    for (int i = 1; i <= 5; i++) {
+        cout << i << "! = " << gt(i) << endl;
+    }
+    return 0;
+}`
+          },
+          {
+            id: "lab-3", level: 2, title: "Bài 3: Hoán vị bằng con trỏ",
+            prompt: "Dùng hàm `void swapPtr(int *x, int *y)` để hoán vị hai số `a = 15, b = 27`. In ra:<br>`Truoc: 15 27`<br>`Sau: 27 15`",
+            expectedOutput: "Truoc: 15 27\nSau: 27 15",
+            starterCode: `#include <iostream>
+using namespace std;
+
+void swapPtr(int *x, int *y) {
+    int tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+int main() {
+    int a = 15, b = 27;
+    cout << "Truoc: " << a << " " << b << endl;
+    swapPtr(&a, &b);
+    cout << "Sau: " << a << " " << b;
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+void swapPtr(int *x, int *y) {
+    int tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+int main() {
+    int a = 15, b = 27;
+    cout << "Truoc: " << a << " " << b << endl;
+    swapPtr(&a, &b);
+    cout << "Sau: " << a << " " << b;
+    return 0;
+}`
+          },
+          {
+            id: "lab-4", level: 2, title: "Bài 4: Tam giác số tăng dần",
+            prompt: "Với `n = 4`, in tam giác số từ 1 đến i trên mỗi dòng (các số cách nhau bởi 1 dấu cách, không thừa dấu cách cuối dòng).",
+            expectedOutput: "1\n1 2\n1 2 3\n1 2 3 4",
+            starterCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << j;
+            if (j < i) cout << " ";
+        }
+        if (i < n) cout << endl;
+    }
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << j;
+            if (j < i) cout << " ";
+        }
+        if (i < n) cout << endl;
+    }
+    return 0;
+}`
+          },
+          {
+            id: "lab-5", level: 2, title: "Bài 5: Lọc số nguyên tố trong mảng",
+            prompt: "Cho mảng `a[] = {1, 2, 4, 7, 9, 11, 15, 17}`. Viết hàm `bool isPrime(int x)` và in các số nguyên tố trên 1 dòng cách nhau bởi 1 dấu cách.",
+            expectedOutput: "2 7 11 17",
+            starterCode: `#include <iostream>
+using namespace std;
+
+bool isPrime(int x) {
+    if (x < 2) return false;
+    for (int i = 2; i * i <= x; i++)
+        if (x % i == 0) return false;
+    return true;
+}
+
+int main() {
+    int a[] = {1, 2, 4, 7, 9, 11, 15, 17};
+    bool first = true;
+    for (int x : a) {
+        if (isPrime(x)) {
+            if (!first) cout << " ";
+            cout << x;
+            first = false;
+        }
+    }
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+bool isPrime(int x) {
+    if (x < 2) return false;
+    for (int i = 2; i * i <= x; i++)
+        if (x % i == 0) return false;
+    return true;
+}
+
+int main() {
+    int a[] = {1, 2, 4, 7, 9, 11, 15, 17};
+    bool first = true;
+    for (int x : a) {
+        if (isPrime(x)) {
+            if (!first) cout << " ";
+            cout << x;
+            first = false;
+        }
+    }
+    return 0;
+}`
+          },
+          {
+            id: "lab-6", level: 3, title: "Bài 6: Đảo mảng bằng Two Pointers",
+            prompt: "Dùng hai con trỏ `l` và `r` đảo ngược trực tiếp mảng `a[] = {5, 10, 15, 20, 25}` (không tạo mảng phụ). In kết quả trên 1 dòng.",
+            expectedOutput: "25 20 15 10 5",
+            starterCode: `#include <iostream>
+using namespace std;
+
+void reverseArr(int *a, int n) {
+    int *l = a, *r = a + n - 1;
+    while (l < r) {
+        int tmp = *l;
+        *l = *r;
+        *r = tmp;
+        l++; r--;
+    }
+}
+
+int main() {
+    int a[] = {5, 10, 15, 20, 25};
+    int n = 5;
+    reverseArr(a, n);
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << (i + 1 < n ? " " : "");
+    }
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+void reverseArr(int *a, int n) {
+    int *l = a, *r = a + n - 1;
+    while (l < r) {
+        int tmp = *l;
+        *l = *r;
+        *r = tmp;
+        l++; r--;
+    }
+}
+
+int main() {
+    int a[] = {5, 10, 15, 20, 25};
+    int n = 5;
+    reverseArr(a, n);
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << (i + 1 < n ? " " : "");
+    }
+    return 0;
+}`
+          },
+          {
+            id: "lab-7", level: 3, title: "Bài 7: Fibonacci có nhớ (Memoization)",
+            prompt: "Viết hàm đệ quy có nhớ `fib(n)` với `F(0)=0, F(1)=1`. In dãy `F(0)` đến `F(7)` trên dòng 1 và `F(7) = 13` trên dòng 2.",
+            expectedOutput: "0 1 1 2 3 5 8 13\nF(7) = 13",
+            starterCode: `#include <iostream>
+using namespace std;
+
+long long memo[100];
+
+long long fib(int n) {
+    if (n <= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+    for (int i = 0; i < 100; i++) memo[i] = -1;
+    for (int i = 0; i <= 7; i++) {
+        cout << fib(i) << (i < 7 ? " " : "");
+    }
+    cout << endl << "F(7) = " << fib(7);
+    return 0;
+}`,
+            solutionCode: `#include <iostream>
+using namespace std;
+
+long long memo[100];
+
+long long fib(int n) {
+    if (n <= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+    for (int i = 0; i < 100; i++) memo[i] = -1;
+    for (int i = 0; i <= 7; i++) {
+        cout << fib(i) << (i < 7 ? " " : "");
+    }
+    cout << endl << "F(7) = " << fib(7);
+    return 0;
+}`
+          }
+        ]
+      },
+
+      tcc2: {
+        shortName: "Toán cao cấp 2",
+        name: "Toán cao cấp 2",
+        code: "4203003288",
+        credits: "2 TC",
+        examNote: "Tự luận ngắn · Ma trận, Định thức, Hệ PTTT, Không gian vector",
+        quiz: [
+          {
+            id: "tcc2-q1", level: 1, tag: "Định thức cấp 2",
+            q: "Tính định thức của ma trận $A = \\begin{pmatrix} 3 & -2 \\\\ 4 & 5 \\end{pmatrix}$:",
+            options: ["$7$", "$23$", "$-7$", "$17$"],
+            answer: 1,
+            explain: "$$\\det(A) = 3 \\cdot 5 - (-2) \\cdot 4 = 15 + 8 = \\boxed{23}$$"
+          },
+          {
+            id: "tcc2-q2", level: 1, tag: "Ma trận nghịch đảo",
+            q: "Ma trận vuông $A$ cấp $n$ khả nghịch (tồn tại $A^{-1}$) khi và chỉ khi:",
+            options: ["$\\det(A) = 0$", "$\\det(A) \\neq 0$", "$A$ là ma trận đối xứng", "$\\text{rank}(A) \\lt n$"],
+            answer: 1,
+            explain: "Điều kiện cần và đủ: $\\boxed{\\det(A) \\neq 0} \\iff \\text{rank}(A) = n$."
+          },
+          {
+            id: "tcc2-q3", level: 1, tag: "Chuyển vị & Nghịch đảo",
+            q: "Với hai ma trận vuông khả nghịch $A, B$ cùng cấp, biểu thức $(AB)^{-1}$ bằng:",
+            options: ["$A^{-1}B^{-1}$", "$B^{-1}A^{-1}$", "$(BA)^{-1}$", "$A^T B^T$"],
+            answer: 1,
+            explain: "Quy tắc đảo thứ tự: $\\boxed{(AB)^{-1} = B^{-1}A^{-1}}$ và $\\boxed{(AB)^T = B^T A^T}$."
+          },
+          {
+            id: "tcc2-q4", level: 1, tag: "Hạng ma trận",
+            q: "Khi đưa ma trận về dạng **bậc thang** bằng phép biến đổi sơ cấp theo dòng, $\\text{rank}(A)$ chính là:",
+            options: ["Số cột khác 0", "Số dòng khác 0", "Định thức của ma trận", "Số phần tử trên đường chéo"],
+            answer: 1,
+            explain: "Số **dòng khác 0** của ma trận bậc thang chính là hạng $\\text{rank}(A)$."
+          },
+          {
+            id: "tcc2-q5", level: 2, tag: "Tính chất định thức",
+            q: "Cho $A$ là ma trận vuông cấp $n = 3$ có $\\det(A) = 4$. Giá trị của $\\det(2A)$ là:",
+            options: ["$8$", "$12$", "$32$", "$64$"],
+            answer: 2,
+            explain: "$$\\det(kA) = k^n \\det(A) = 2^3 \\cdot 4 = 8 \\cdot 4 = \\boxed{32}$$"
+          },
+          {
+            id: "tcc2-q6", level: 2, tag: "Kronecker–Capelli",
+            q: "Theo định lý Kronecker–Capelli, hệ phương trình $AX = B$ ($n$ ẩn) có **vô số nghiệm** khi:",
+            options: [
+              "$\\text{r}(A) \\lt \\text{r}(\\bar{A})$",
+              "$\\text{r}(A) = \\text{r}(\\bar{A}) = n$",
+              "$\\text{r}(A) = \\text{r}(\\bar{A}) \\lt n$",
+              "$\\det(A) = 0$ và $B = 0$ luôn có nghiệm duy nhất"
+            ],
+            answer: 2,
+            explain: "Vô số nghiệm $\\iff \\text{r}(A) = \\text{r}(\\bar{A}) = r \\lt n$ (có $n-r$ ẩn tự do)."
+          },
+          {
+            id: "tcc2-q7", level: 2, tag: "Định thức tích & nghịch đảo",
+            q: "Cho hai ma trận vuông $A, B$ cấp 3 có $\\det(A) = 2, \\det(B) = -3$. Giá trị $\\det(A^{-1} B^T)$ là:",
+            options: ["$-6$", "$-\\dfrac{3}{2}$", "$\\dfrac{2}{3}$", "$-\\dfrac{2}{3}$"],
+            answer: 1,
+            explain: "$$\\det(A^{-1}B^T) = \\frac{1}{\\det(A)}\\cdot \\det(B) = \\frac{-3}{2} = \\boxed{-\\frac{3}{2}}$$"
+          },
+          {
+            id: "tcc2-q8", level: 2, tag: "Phương trình ma trận",
+            q: "Cho $A = \\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix}$ và $B = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Nghiệm của hệ $AX = B$ là:",
+            options: [
+              "$X = \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix}$",
+              "$X = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$",
+              "$X = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$",
+              "$X = \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$"
+            ],
+            answer: 0,
+            explain: "$\\det(A) = 1$, nên $A^{-1} = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix}$.<br>$X = A^{-1}B = \\begin{pmatrix} 3(1)-2(2) \\\\ -1(1)+1(2) \\end{pmatrix} = \\boxed{\\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix}}$."
+          },
+          {
+            id: "tcc2-q9", level: 3, tag: "Biện luận tham số $m$",
+            q: "Tìm điều kiện của $m$ để ma trận $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & m & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}$ **không khả nghịch**:",
+            options: ["$m = 3$", "$m = 5$", "$m = 4$", "$m = 2$"],
+            answer: 1,
+            explain: "Khai triển theo dòng 1:<br>$$\\det(A) = 1(m - 1) - 2(2 - 0) = m - 5$$<br>Không khả nghịch $\\iff \\det(A) = 0 \\iff \\boxed{m = 5}$."
+          },
+          {
+            id: "tcc2-q10", level: 3, tag: "Trị riêng (Eigenvalues)",
+            q: "Các trị riêng $\\lambda$ của ma trận $A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$ là:",
+            options: ["$\\lambda = 2, \\; \\lambda = 5$", "$\\lambda = 1, \\; \\lambda = 6$", "$\\lambda = 3, \\; \\lambda = 4$", "$\\lambda = -2, \\; \\lambda = 5$"],
+            answer: 0,
+            explain: "Phương trình đặc trưng: $(4-\\lambda)(3-\\lambda) - 2 = \\lambda^2 - 7\\lambda + 10 = 0 \\iff (\\lambda-2)(\\lambda-5) = 0$.<br>Mẹo thử nhanh: tổng trị riêng = vết ($4+3=7$), tích = $\\det(A) = 10$."
+          },
+          {
+            id: "tcc2-q11", level: 3, tag: "Cơ sở & Độc lập TT",
+            q: "Hệ vector $u_1 = (1, 1, 0),\\; u_2 = (0, 1, 1),\\; u_3 = (1, 0, m)$ là một **cơ sở** của $\\mathbb{R}^3$ khi và chỉ khi:",
+            options: ["$m \\neq 1$", "$m \\neq -1$", "$m \\neq 0$", "$m = -1$"],
+            answer: 1,
+            explain: "Lập định thức ghép 3 vector: $\\det = 1(m) - 1(-1) + 0 = m + 1$. Là cơ sở $\\iff \\det \\neq 0 \\iff \\boxed{m \\neq -1}$."
+          },
+          {
+            id: "tcc2-q12", level: 3, tag: "Tọa độ & Không gian con",
+            q: "Nếu ma trận vuông $A$ cấp 3 có $3$ trị riêng phân biệt $\\lambda_1, \\lambda_2, \\lambda_3$, phát biểu nào luôn ĐÚNG?",
+            options: [
+              "$A$ luôn đối xứng",
+              "$A$ luôn chéo hóa được trên $\\mathbb{R}$",
+              "$\\det(A)$ luôn khác 0",
+              "$A$ luôn trực giao"
+            ],
+            answer: 1,
+            explain: "Định lý: ma trận vuông cấp $n$ có $n$ trị riêng thực **phân biệt** thì chắc chắn **chéo hóa được** (các vector riêng độc lập tuyến tính). Lưu ý có thể có 1 trị riêng bằng 0 nên $\\det(A)$ không nhất thiết khác 0."
+          }
+        ],
+        flashcards: [
+          {
+            id: "tcc2-f1",
+            front: "Ma trận nghịch đảo cấp 2 ($2\\times 2$)",
+            back: "Với $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, $ad-bc\\neq 0$:<br>$$\\boxed{A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}}$$"
+          },
+          {
+            id: "tcc2-f2",
+            front: "Các tính chất vàng của Định thức",
+            back: "$$\\boxed{\\det(AB) = \\det(A)\\det(B)} \\quad \\boxed{\\det(A^T) = \\det(A)}$$<br>$$\\boxed{\\det(A^{-1}) = \\frac{1}{\\det(A)}} \\quad \\boxed{\\det(kA) = k^n \\det(A)}$$"
+          },
+          {
+            id: "tcc2-f3",
+            front: "Định lý Kronecker–Capelli ($AX = B$)",
+            back: "• $\\text{r}(A) \\lt \\text{r}(\\bar{A})$: **Vô nghiệm**<br>• $\\text{r}(A) = \\text{r}(\\bar{A}) = n$: **Nghiệm duy nhất**<br>• $\\text{r}(A) = \\text{r}(\\bar{A}) = r \\lt n$: **Vô số nghiệm**"
+          },
+          {
+            id: "tcc2-f4",
+            front: "Điều kiện lập cơ sở trong $\\mathbb{R}^n$",
+            back: "Đúng $n$ vector và định thức ma trận ghép bởi $n$ vector đó **khác 0** ($\\det \\neq 0$)."
+          },
+          {
+            id: "tcc2-f5",
+            front: "Mẹo kiểm tra nhanh Trị riêng ($\\lambda$)",
+            back: "$$\\boxed{\\sum \\lambda_i = \\text{Tr}(A)} \\qquad \\boxed{\\prod \\lambda_i = \\det(A)}$$"
+          },
+          {
+            id: "tcc2-f6",
+            front: "Không gian nghiệm hệ thuần nhất $AX = 0$",
+            back: "Số chiều không gian nghiệm (số vector trong hệ nghiệm cơ bản):<br>$$\\boxed{\\dim(\\ker A) = n - \\text{rank}(A)}$$"
+          },
+          {
+            id: "tcc2-f7",
+            front: "Phép giải phương trình ma trận $AXB = C$",
+            back: "Nếu $A, B$ khả nghịch:<br>$$\\boxed{X = A^{-1} C B^{-1}}$$<br>(Nhân đúng bên trái/bên phải!)"
+          }
+        ],
+        theory: [
+          {
+            title: "Ma trận & Các phép toán cơ bản",
+            items: [
+              "Nhân ma trận $A_{m\\times k}\\cdot B_{k\\times n} = C_{m\\times n}$ (không giao hoán).",
+              "Tìm nghịch đảo bằng Gauss–Jordan: $[A\\mid I] \\to [I\\mid A^{-1}]$."
+            ]
+          },
+          {
+            title: "Giải & Biện luận Hệ PTTT theo tham số $m$",
+            items: [
+              "Lập ma trận mở rộng $\\bar{A} = [A\\mid B]$ rồi khử Gauss về bậc thang.",
+              "Luôn xét **riêng** các giá trị $m$ làm hệ số dẫn đầu bằng 0."
+            ]
+          },
+          {
+            title: "Không gian vector & Tọa độ",
+            items: [
+              "Đổi cơ sở / tìm tọa độ $[x]_B$: giải hệ tuyến tính $B \\cdot [x]_B = x$.",
+              "Hệ nhiều hơn $n$ vector trong $\\mathbb{R}^n$ **luôn phụ thuộc tuyến tính**."
+            ]
+          },
+          {
+            title: "Trị riêng, Vector riêng & Chéo hóa",
+            items: [
+              "Bước 1: giải $\\det(A - \\lambda I) = 0$. Bước 2: với mỗi $\\lambda$, giải $(A - \\lambda I)X = 0$.",
+              "Chéo hóa $A = PDP^{-1}$ giúp tính nhanh lũy thừa lớn $A^k = PD^kP^{-1}$."
+            ]
+          }
+        ],
+        tips: [
+          "Dùng **Casio fx-580 (MENU → 4: Matrix)** kiểm tra nhanh `Det`, `Inverse`, nhân ma trận và **MENU → 9** kiểm tra nghiệm.",
+          "Khi thi tự luận ngắn, **ghi rõ phép biến đổi dòng** ($d_2 \\leftarrow d_2 - 2d_1$) để ăn trọn điểm trình bày.",
+          "Sau khi tìm trị riêng $\\lambda_i$, luôn kiểm tra tổng $= \\text{Tr}(A)$ và tích $= \\det(A)$."
+        ]
+      },
+
+      tud: {
+        shortName: "Toán ứng dụng",
+        name: "Toán ứng dụng",
+        code: "4203003193",
+        credits: "3 TC",
+        examNote: "Xác suất thống kê & Bài toán ứng dụng CNTT / Kỹ thuật",
+        quiz: [
+          {
+            id: "tud-q1", level: 1, tag: "Xác suất điều kiện",
+            q: "Công thức xác suất điều kiện $P(A \\mid B)$ (với $P(B) > 0$) là:",
+            options: ["$\\dfrac{P(A) \\cdot P(B)}{P(A \\cup B)}$", "$\\dfrac{P(A \\cap B)}{P(B)}$", "$\\dfrac{P(A \\cap B)}{P(A)}$", "$P(A) + P(B) - P(A \\cap B)$"],
+            answer: 1,
+            explain: "$\\boxed{P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}}$ (mẫu số là biến cố **đã biết trước**)."
+          },
+          {
+            id: "tud-q2", level: 1, tag: "Tổ hợp cổ điển",
+            q: "Số cách chọn 3 sinh viên từ nhóm 10 sinh viên để tham gia ban tổ chức (không phân biệt vai trò) là:",
+            options: ["$A_{10}^3 = 720$", "$C_{10}^3 = 120$", "$P_3 = 6$", "$10^3 = 1000$"],
+            answer: 1,
+            explain: "Không phân biệt thứ tự $\\Rightarrow C_{10}^3 = \\frac{10!}{3!7!} = \\boxed{120}$."
+          },
+          {
+            id: "tud-q3", level: 1, tag: "Xung khắc vs Độc lập",
+            q: "Hai biến cố $A$ và $B$ **độc lập** khi và chỉ khi:",
+            options: ["$P(A \\cap B) = 0$", "$P(A \\cup B) = P(A) + P(B)$", "$P(A \\cap B) = P(A) \\cdot P(B)$", "$P(A) = P(B)$"],
+            answer: 2,
+            explain: "Độc lập: $\\boxed{P(A\\cap B) = P(A)\\cdot P(B)}$. Xung khắc mới là $P(A\\cap B) = 0$."
+          },
+          {
+            id: "tud-q4", level: 1, tag: "Phân phối chuẩn tắc",
+            q: "Nếu $X \\sim N(\\mu, \\sigma^2)$ thì biến chuẩn hóa $Z = \\dfrac{X - \\mu}{\\sigma}$ tuân theo phân phối:",
+            options: ["$N(0, 1)$", "$N(1, 0)$", "$B(n, p)$", "$P(\\lambda)$"],
+            answer: 0,
+            explain: "Chuẩn hóa Z-score đưa phân phối chuẩn về **phân phối chuẩn tắc $N(0, 1)$**."
+          },
+          {
+            id: "tud-q5", level: 2, tag: "Phân phối nhị thức",
+            q: "Biến ngẫu nhiên $X \\sim B(n, p)$ với $n = 20, p = 0.2$. Kỳ vọng $E(X)$ và phương sai $V(X)$ lần lượt là:",
+            options: ["$E(X) = 4,\\; V(X) = 3.2$", "$E(X) = 4,\\; V(X) = 4$", "$E(X) = 3.2,\\; V(X) = 4$", "$E(X) = 5,\\; V(X) = 2.5$"],
+            answer: 0,
+            explain: "$E(X) = np = 4$, $V(X) = np(1-p) = 20 \\times 0.2 \\times 0.8 = \\boxed{3.2}$."
+          },
+          {
+            id: "tud-q6", level: 2, tag: "Kỳ vọng & Phương sai",
+            q: "Cho $E(X) = 3$ và $E(X^2) = 13$. Giá trị $V(X)$ và $V(2X - 5)$ lần lượt là:",
+            options: ["$4$ và $8$", "$4$ và $16$", "$10$ và $20$", "$4$ và $3$"],
+            answer: 1,
+            explain: "$V(X) = 13 - 3^2 = 4$. Áp dụng $V(aX+b) = a^2 V(X) \\Rightarrow V(2X - 5) = 2^2 \\cdot 4 = \\boxed{16}$."
+          },
+          {
+            id: "tud-q7", level: 2, tag: "Phân phối Poisson",
+            q: "Số truy cập lỗi vào máy chủ trung bình $\\lambda = 2$ lượt/phút ($X \\sim P(2)$). Xác suất có **ít nhất 1 lỗi** trong 1 phút là:",
+            options: ["$e^{-2}$", "$1 - e^{-2}$", "$2e^{-2}$", "$1 - 2e^{-2}$"],
+            answer: 1,
+            explain: "Dùng biến cố đối: $P(X \\ge 1) = 1 - P(X = 0) = 1 - \\frac{e^{-2} 2^0}{0!} = \\boxed{1 - e^{-2}}$."
+          },
+          {
+            id: "tud-q8", level: 2, tag: "Hàm mật độ liên tục",
+            q: "Cho hàm mật độ $f(x) = kx$ với $x \\in [0, 2]$ và $f(x) = 0$ ngoài khoảng đó. Giá trị hằng số $k$ là:",
+            options: ["$k = 1$", "$k = \\dfrac{1}{2}$", "$k = \\dfrac{1}{4}$", "$k = 2$"],
+            answer: 1,
+            explain: "Từ điều kiện $\\int_0^2 kx\\,dx = 1 \\Rightarrow k\\left[\\frac{x^2}{2}\\right]_0^2 = 2k = 1 \\Rightarrow \\boxed{k = \\frac{1}{2}}$."
+          },
+          {
+            id: "tud-q9", level: 3, tag: "Công thức Bayes",
+            q: "Hai máy A (sản xuất $60\\%$) và B ($40\\%$). Tỷ lệ phế phẩm của A là $2\\%$, của B là $5\\%$. Lấy ngẫu nhiên 1 sản phẩm thấy bị lỗi. Xác suất sản phẩm đó do **máy B** làm là:",
+            options: ["$0.375$", "$0.500$", "$0.625$", "$0.750$"],
+            answer: 2,
+            explain: "• $P(\\text{lỗi}) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$.<br>• Bayes: $P(B \\mid \\text{lỗi}) = \\frac{0.020}{0.032} = \\boxed{0.625}$ ($62.5\\%$)."
+          },
+          {
+            id: "tud-q10", level: 3, tag: "Khoảng tin cậy 95%",
+            q: "Mẫu $n = 100$ cho trung bình $\\bar{x} = 50$, biết độ lệch chuẩn tổng thể $\\sigma = 10$. Với $z_{0.025} = 1.96$, khoảng tin cậy $95\\%$ cho $\\mu$ là:",
+            options: ["$[48.04,\\; 51.96]$", "$[49.02,\\; 50.98]$", "$[46.08,\\; 53.92]$", "$[40.00,\\; 60.00]$"],
+            answer: 0,
+            explain: "Sai số: $\\varepsilon = 1.96 \\times \\frac{10}{\\sqrt{100}} = 1.96$.<br>Khoảng tin cậy: $[50 - 1.96,\\; 50 + 1.96] = \\boxed{[48.04,\\; 51.96]}$."
+          },
+          {
+            id: "tud-q11", level: 3, tag: "Kiểm định giả thuyết",
+            q: "Trong kiểm định giả thuyết với mức ý nghĩa $\\alpha = 0.05$, ta bác bỏ $H_0$ khi:",
+            options: ["$\\text{p-value} \\gt 0.05$", "$\\text{p-value} \\le 0.05$", "Cỡ mẫu $n \\lt 30$", "Độ lệch chuẩn $s = 0$"],
+            answer: 1,
+            explain: "Quy tắc p-value: **\"p nhỏ thì bác $H_0$\"** ($\\text{p-value} \\le \\alpha \\Rightarrow$ bác bỏ $H_0$, chấp nhận $H_1$)."
+          },
+          {
+            id: "tud-q12", level: 3, tag: "Cỡ mẫu tối thiểu",
+            q: "Để sai số ước lượng trung bình $\\varepsilon = z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ giảm đi **một nửa**, cỡ mẫu $n$ phải tăng lên gấp bao nhiêu lần?",
+            options: ["$2$ lần", "$3$ lần", "$4$ lần", "$\\sqrt{2}$ lần"],
+            answer: 2,
+            explain: "Vì $\\varepsilon$ tỉ lệ nghịch với $\\sqrt{n}$, muốn $\\varepsilon$ giảm $2$ lần thì $\\sqrt{n}$ phải tăng $2$ lần $\\Rightarrow n$ phải tăng $\\boxed{2^2 = 4}$ lần."
+          }
+        ],
+        flashcards: [
+          {
+            id: "tud-f1",
+            front: "Xác suất đầy đủ & Bayes",
+            back: "$$\\boxed{P(A) = \\sum_{i=1}^n P(H_i)P(A\\mid H_i)}$$<br>$$\\boxed{P(H_k\\mid A) = \\frac{P(H_k)P(A\\mid H_k)}{P(A)}}$$"
+          },
+          {
+            id: "tud-f2",
+            front: "Kỳ vọng & Phương sai tổng quát",
+            back: "$$\\boxed{V(X) = E(X^2) - [E(X)]^2}$$<br>$$E(aX+b) = aE(X)+b \\quad \\boxed{V(aX+b) = a^2 V(X)}$$"
+          },
+          {
+            id: "tud-f3",
+            front: "3 phân phối hay thi nhất",
+            back: "• **Nhị thức** $B(n,p)$: $E=np$, $V=np(1-p)$<br>• **Poisson** $P(\\lambda)$: $E=V=\\lambda$<br>• **Chuẩn** $N(\\mu, \\sigma^2)$: $Z = \\frac{X-\\mu}{\\sigma}$"
+          },
+          {
+            id: "tud-f4",
+            front: "Khoảng tin cậy trung bình ($\\sigma$ đã biết)",
+            back: "$$\\boxed{\\bar{x} - z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} \\le \\mu \\le \\bar{x} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}}$$<br>$95\\% \\Rightarrow z=1.96$; $99\\% \\Rightarrow z=2.58$."
+          },
+          {
+            id: "tud-f5",
+            front: "Phân biệt Xung khắc vs Độc lập",
+            back: "• **Xung khắc**: $P(AB) = 0$<br>• **Độc lập**: $P(AB) = P(A)\\cdot P(B)$"
+          },
+          {
+            id: "tud-f6",
+            front: "Cỡ mẫu tối thiểu khi ước lượng $\\mu$",
+            back: "$$\\boxed{n \\ge \\left(\\frac{z_{\\alpha/2}\\cdot\\sigma}{\\varepsilon}\\right)^2}$$(Luôn **làm tròn lên** số nguyên!)"
+          },
+          {
+            id: "tud-f7",
+            front: "Quy tắc p-value trong kiểm định",
+            back: "• $\\text{p-value} \\le \\alpha \\Rightarrow$ **Bác bỏ $H_0$**<br>• $\\text{p-value} \\gt \\alpha \\Rightarrow$ **Chưa đủ cơ sở bác bỏ $H_0$**"
+          }
+        ],
+        theory: [
+          {
+            title: "Giải tích tổ hợp & Xác suất Bayes",
+            items: [
+              "Chọn có thứ tự $\\rightarrow A_n^k$; không thứ tự $\\rightarrow C_n^k$.",
+              "Vẽ **sơ đồ cây** cho bài toán Bayes để không bao giờ sót nhánh xác suất."
+            ]
+          },
+          {
+            title: "Biến ngẫu nhiên rời rạc & liên tục",
+            items: [
+              "Rời rạc: $\\sum p_i = 1$. Liên tục: $\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$.",
+              "Lưu ý $P(X = c) = 0$ với mọi biến ngẫu nhiên liên tục."
+            ]
+          },
+          {
+            title: "Ước lượng khoảng tin cậy",
+            items: [
+              "Nếu biết $\\sigma$ hoặc $n \\ge 30$: dùng giá trị tới hạn $z_{\\alpha/2}$.",
+              "Nếu chưa biết $\\sigma$ và $n \\lt 30$ (tổng thể chuẩn): dùng phân phối Student $t_{\\alpha/2}^{(n-1)}$."
+            ]
+          },
+          {
+            title: "Kiểm định giả thuyết thống kê (4 bước)",
+            items: [
+              "(1) Đặt cặp giả thuyết $H_0, H_1$ → (2) Tính thống kê kiểm định $z/t$ → (3) So sánh miền bác bỏ hoặc p-value → (4) Kết luận gắn với ngữ cảnh đề."
+            ]
+          }
+        ],
+        tips: [
+          "Dùng **Casio fx-580 (MENU → 6: Statistics)** để tính $\\bar{x}, s$ chính xác và nhanh nhất.",
+          "Gặp từ khóa **\"ít nhất 1\"** luôn tính bằng biến cố đối: $P(\\ge 1) = 1 - P(= 0)$.",
+          "Trong bài tìm cỡ mẫu $n$, luôn **làm tròn lên** (ví dụ $96.04 \\rightarrow 97$)."
+        ]
+      }
+    };
+
+    /* =====================================================================
+       STATE & LOCALSTORAGE (bọc try/catch an toàn)
+       ===================================================================== */
+    const STORAGE_KEY = "iuh_cntt_study_v1";
+
+    function defaultState() {
+      return {
+        theme: "light",
+        subject: "htmt",
+        mode: "quiz", // quiz | flashcard | theory | codelab
+        quizIndex: {},
+        fcIndex: {},
+        onlyWrong: false,
+        quizLevel: 0, // 0 = Tất cả, 1 = Cơ bản, 2 = Khá, 3 = Khó 9+
+        onlyUnmastered: false,
+        answers: {},     // { [qId]: { selected: number, correct: boolean } }
+        masteredFc: {},  // { [fcId]: true }
+        labId: "lab-1",
+        labCode: {},     // { [labId]: string }
+        labOutput: {},   // { [labId]: string }
+        labDone: {}      // { [labId]: true }
+      };
+    }
+
+    let state = loadState();
+    let fcFlipped = false;
+    let lastDiffHtml = "";
+    let showLabSolution = false;
+    let pendingModalAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Bỏ qua nếu môi trường chặn localStorage
+      }
+    }
+
+    /* =====================================================================
+       HELPERS: RENDER KATEX, HIGHLIGHT.JS, TOAST, MODAL, ESCAPE HTML
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRich(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === "function") {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (e) {}
+      }
+      if (typeof hljs !== "undefined") {
+        el.querySelectorAll("pre code").forEach((block) => {
+          try {
+            hljs.highlightElement(block);
+          } catch (e) {}
+        });
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function openModal(title, msg, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMsg").textContent = msg;
+      pendingModalAction = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeModal() {
+      pendingModalAction = null;
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("Đã sao chép!"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =====================================================================
+       THỐNG KÊ MÔN HỌC
+       ===================================================================== */
+    function getSubjectStats(subjKey) {
+      const s = DATA[subjKey];
+      let answered = 0, correct = 0, wrong = 0;
+      s.quiz.forEach((q) => {
+        const a = state.answers[q.id];
+        if (a) {
+          answered++;
+          if (a.correct) correct++;
+          else wrong++;
+        }
+      });
+      const mastered = s.flashcards.filter((f) => state.masteredFc[f.id]).length;
+      return {
+        totalQ: s.quiz.length,
+        answered,
+        correct,
+        wrong,
+        totalFc: s.flashcards.length,
+        mastered
+      };
+    }
+
+    /* =====================================================================
+       RENDER UI CHÍNH
+       ===================================================================== */
+    function renderTabs() {
+      const nav = document.getElementById("subjectTabs");
+      nav.innerHTML = Object.keys(DATA).map((key) => {
+        const s = DATA[key];
+        const st = getSubjectStats(key);
+        const active = state.subject === key ? "active" : "";
+        return `
+          <button class="subject-tab ${active}" type="button" data-subj="${key}">
+            <span>${escapeHtml(s.shortName)}</span>
+            <span class="tab-dot">${st.correct}/${st.totalQ}</span>
+          </button>`;
+      }).join("");
+
+      nav.querySelectorAll(".subject-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextSubj = btn.dataset.subj;
+          if (state.subject !== nextSubj) {
+            state.subject = nextSubj;
+            if (state.mode === "codelab" && !DATA[nextSubj].codingLabs) {
+              state.mode = "quiz";
+            }
+            fcFlipped = false;
+            lastDiffHtml = "";
+            showLabSolution = false;
+            saveState();
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderHero() {
+      const s = DATA[state.subject];
+      const st = getSubjectStats(state.subject);
+      const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+      document.getElementById("subjectHero").innerHTML = `
+        <div class="subject-meta">
+          <h1>${escapeHtml(s.name)}</h1>
+          <div class="meta-pills">
+            <span class="pill">Mã HP: ${escapeHtml(s.code)}</span>
+            <span class="pill">${escapeHtml(s.credits)}</span>
+            <span class="pill goal">🎯 Mục tiêu 9.0+</span>
+            <span class="pill">${escapeHtml(s.examNote)}</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val good">${st.correct}/${st.totalQ}</div>
+            <div class="stat-lbl">Đúng (${pct}%)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val bad">${st.wrong}</div>
+            <div class="stat-lbl">Câu sai</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${st.mastered}/${st.totalFc}</div>
+            <div class="stat-lbl">Đã thuộc FC</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModeBar() {
+      const s = DATA[state.subject];
+      const modes = [
+        { id: "quiz", label: "📝 Trắc nghiệm" },
+        { id: "flashcard", label: "🃏 Flashcard" },
+        { id: "theory", label: "📚 Lý thuyết & Mẹo 9+" }
+      ];
+      if (s.codingLabs && s.codingLabs.length) {
+        modes.push({ id: "codelab", label: "💻 Luyện code C/C++" });
+      }
+
+      const modeTabs = document.getElementById("modeTabs");
+      modeTabs.innerHTML = modes.map((m) => `
+        <button class="mode-btn ${state.mode === m.id ? "active" : ""}" type="button" data-mode="${m.id}">
+          ${m.label}
+        </button>`).join("");
+
+      modeTabs.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          fcFlipped = false;
+          saveState();
+          renderModeBar();
+          renderWorkspace();
+        });
+      });
+
+      const filterRow = document.getElementById("filterRow");
+      const st = getSubjectStats(state.subject);
+      if (state.mode === "quiz") {
+        filterRow.innerHTML = `
+          <button id="toggleWrongBtn" class="toggle-btn ${state.onlyWrong ? "active" : ""}" type="button">
+            🔁 Chỉ ôn câu sai (${st.wrong})
+          </button>
+          <button id="resetSubjBtn" class="toggle-btn danger-outline" type="button">
+            ↺ Làm lại môn này
+          </button>`;
+        document.getElementById("toggleWrongBtn").addEventListener("click", () => {
+          state.onlyWrong = !state.onlyWrong;
+          state.quizIndex[state.subject] = 0;
+          saveState();
+          renderModeBar();
+          renderWorkspace();
+        });
+        document.getElementById("resetSubjBtn").addEventListener("click", () => {
+          openModal(
+            "Xóa tiến độ trắc nghiệm?",
+            `Toàn bộ đáp án đã chọn và danh sách câu sai của môn "${s.name}" sẽ được đặt lại.`,
+            () => {
+              s.quiz.forEach((q) => delete state.answers[q.id]);
+              state.onlyWrong = false;
+              state.quizIndex[state.subject] = 0;
+              saveState();
+              renderAll();
+              showToast("Đã đặt lại tiến độ môn học");
+            }
+          );
+        });
+      } else if (state.mode === "flashcard") {
+        filterRow.innerHTML = `
+          <button id="toggleUnmasteredBtn" class="toggle-btn ${state.onlyUnmastered ? "active" : ""}" type="button">
+            Chỉ xem thẻ chưa thuộc (${st.totalFc - st.mastered})
+          </button>`;
+        document.getElementById("toggleUnmasteredBtn").addEventListener("click", () => {
+          state.onlyUnmastered = !state.onlyUnmastered;
+          state.fcIndex[state.subject] = 0;
+          fcFlipped = false;
+          saveState();
+          renderModeBar();
+          renderWorkspace();
+        });
+      } else {
+        filterRow.innerHTML = `<span class="muted-note">Tự động lưu trên trình duyệt (localStorage)</span>`;
+      }
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById("workspace");
+      if (state.mode === "quiz") renderQuiz(ws);
+      else if (state.mode === "flashcard") renderFlashcard(ws);
+      else if (state.mode === "theory") renderTheory(ws);
+      else if (state.mode === "codelab") renderCodeLab(ws);
+      renderRich(ws);
+    }
+
+    /* ---------------------- 1. TRẮC NGHIỆM ---------------------- */
+    function levelMeta(lv) {
+      if (lv === 1) return { cls: "diff-1", label: "🟢 Cơ bản" };
+      if (lv === 2) return { cls: "diff-2", label: "🟡 Khá" };
+      if (lv === 3) return { cls: "diff-3", label: "🔴 Khó 9+" };
+      return { cls: "diff-1", label: "Cơ bản" };
+    }
+
+    function renderQuiz(ws) {
+      const s = DATA[state.subject];
+      let list = s.quiz.slice();
+      if (state.quizLevel > 0) {
+        list = list.filter((q) => (q.level || 1) === state.quizLevel);
+      }
+      if (state.onlyWrong) {
+        list = list.filter((q) => state.answers[q.id] && !state.answers[q.id].correct);
+      }
+
+      const lvBarHtml = `
+        <div class="level-bar">
+          <span class="muted-note" style="margin-right:2px">Độ khó:</span>
+          <button class="level-btn ${state.quizLevel === 0 ? "active" : ""}" type="button" data-lv="0">Tất cả (${s.quiz.length})</button>
+          <button class="level-btn l1 ${state.quizLevel === 1 ? "active" : ""}" type="button" data-lv="1">🟢 Cơ bản (${s.quiz.filter(x => (x.level||1)===1).length})</button>
+          <button class="level-btn l2 ${state.quizLevel === 2 ? "active" : ""}" type="button" data-lv="2">🟡 Khá (${s.quiz.filter(x => x.level===2).length})</button>
+          <button class="level-btn l3 ${state.quizLevel === 3 ? "active" : ""}" type="button" data-lv="3">🔴 Khó 9+ (${s.quiz.filter(x => x.level===3).length})</button>
+        </div>`;
+
+      if (!list.length) {
+        ws.innerHTML = `
+          ${lvBarHtml}
+          <div class="empty-state">
+            <h3>${state.onlyWrong ? "Không còn câu làm sai ở mức này! 🎉" : "Chưa có câu hỏi"}</h3>
+            <p>${state.onlyWrong ? "Bạn đã trả lời đúng hết hoặc chưa có câu nào bị sai trong môn này." : "Hãy thêm câu hỏi vào biến DATA ở đầu thẻ script."}</p>
+            ${state.onlyWrong ? `<button class="btn btn-primary" type="button" id="backAllBtn">Xem lại toàn bộ câu hỏi</button>` : ""}
+          </div>`;
+        ws.querySelectorAll(".level-btn").forEach((lb) => {
+          lb.addEventListener("click", () => {
+            state.quizLevel = Number(lb.dataset.lv);
+            state.quizIndex[state.subject] = 0;
+            saveState();
+            renderWorkspace();
+          });
+        });
+        const b = document.getElementById("backAllBtn");
+        if (b) {
+          b.addEventListener("click", () => {
+            state.onlyWrong = false;
+            saveState();
+            renderModeBar();
+            renderWorkspace();
+          });
+        }
+        return;
+      }
+
+      let idx = state.quizIndex[state.subject] || 0;
+      if (idx >= list.length) idx = 0;
+      if (idx < 0) idx = list.length - 1;
+      state.quizIndex[state.subject] = idx;
+
+      const q = list[idx];
+      const ans = state.answers[q.id];
+      const pct = Math.round(((idx + 1) / list.length) * 100);
+      const keys = ["A", "B", "C", "D"];
+
+      const lvInfo = levelMeta(q.level || 1);
+      ws.innerHTML = `
+        ${lvBarHtml}
+        <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="q-nav">
+          ${list.map((item, i) => {
+            const a = state.answers[item.id];
+            const cls = [
+              "q-dot",
+              i === idx ? "current" : "",
+              a ? (a.correct ? "correct" : "wrong") : ""
+            ].join(" ");
+            return `<button class="${cls}" type="button" data-qidx="${i}">${i + 1}</button>`;
+          }).join("")}
+        </div>
+        <div class="q-header">
+          <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span class="diff-badge ${lvInfo.cls}">${lvInfo.label}</span>
+            <span class="q-tag">${escapeHtml(q.tag || "Tổng hợp")}</span>
+          </span>
+          <span>Câu ${idx + 1} / ${list.length}${state.onlyWrong ? " (chế độ ôn câu sai)" : ""}</span>
+        </div>
+        <p class="q-stem">${q.q}</p>
+        ${q.code ? `<div class="q-code-wrap"><pre><code class="language-cpp">${escapeHtml(q.code)}</code></pre></div>` : ""}
+        <div class="options-list">
+          ${q.options.map((opt, oi) => {
+            let cls = "option-btn";
+            if (ans) {
+              if (oi === q.answer) cls += " correct";
+              else if (oi === ans.selected && !ans.correct) cls += " wrong";
+            }
+            return `
+              <button class="${cls}" type="button" data-opt="${oi}" ${ans ? "disabled" : ""}>
+                <span class="opt-key">${keys[oi] || oi + 1}</span>
+                <span>${opt}</span>
+              </button>`;
+          }).join("")}
+        </div>
+        ${ans ? `
+          <div class="explain-box ${ans.correct ? "is-correct" : "is-wrong"}">
+            <div class="explain-title">${ans.correct ? "✅ Chính xác!" : `❌ Chưa đúng — Đáp án đúng là ${keys[q.answer]}`}</div>
+            <div>${q.explain}</div>
+          </div>` : ""}
+        <div class="nav-footer">
+          <button id="prevQ" class="btn" type="button" ${idx === 0 ? "disabled" : ""}>← Câu trước</button>
+          ${ans ? `<button id="retryQ" class="btn" type="button">Làm lại câu này</button>` : `<span class="muted-note">Chọn đáp án để xem giải thích</span>`}
+          <button id="nextQ" class="btn btn-primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+        </div>
+      `;
+
+      ws.querySelectorAll(".level-btn").forEach((lb) => {
+        lb.addEventListener("click", () => {
+          state.quizLevel = Number(lb.dataset.lv);
+          state.quizIndex[state.subject] = 0;
+          saveState();
+          renderWorkspace();
+        });
+      });
+
+      ws.querySelectorAll(".q-dot").forEach((d) => {
+        d.addEventListener("click", () => {
+          state.quizIndex[state.subject] = Number(d.dataset.qidx);
+          saveState();
+          renderWorkspace();
+        });
+      });
+
+      ws.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          state.answers[q.id] = {
+            selected: picked,
+            correct: picked === q.answer
+          };
+          saveState();
+          renderTabs();
+          renderHero();
+          renderModeBar();
+          renderWorkspace();
+        });
+      });
+
+      const prevQ = document.getElementById("prevQ");
+      const nextQ = document.getElementById("nextQ");
+      const retryQ = document.getElementById("retryQ");
+      if (prevQ) prevQ.addEventListener("click", () => {
+        state.quizIndex[state.subject] = Math.max(0, idx - 1);
+        saveState();
+        renderWorkspace();
+      });
+      if (nextQ) nextQ.addEventListener("click", () => {
+        state.quizIndex[state.subject] = Math.min(list.length - 1, idx + 1);
+        saveState();
+        renderWorkspace();
+      });
+      if (retryQ) retryQ.addEventListener("click", () => {
+        delete state.answers[q.id];
+        saveState();
+        renderTabs();
+        renderHero();
+        renderModeBar();
+        renderWorkspace();
+      });
+    }
+
+    /* ---------------------- 2. FLASHCARD ---------------------- */
+    function renderFlashcard(ws) {
+      const s = DATA[state.subject];
+      const list = state.onlyUnmastered
+        ? s.flashcards.filter((f) => !state.masteredFc[f.id])
+        : s.flashcards;
+
+      if (!list.length) {
+        ws.innerHTML = `
+          <div class="empty-state">
+            <h3>Bạn đã thuộc hết Flashcard môn này! 🏆</h3>
+            <p>Chuyển sang chế độ Trắc nghiệm hoặc tắt bộ lọc để ôn lại toàn bộ thẻ.</p>
+            <button id="showAllFc" class="btn btn-primary" type="button">Hiện tất cả Flashcard</button>
+          </div>`;
+        document.getElementById("showAllFc").addEventListener("click", () => {
+          state.onlyUnmastered = false;
+          saveState();
+          renderModeBar();
+          renderWorkspace();
+        });
+        return;
+      }
+
+      let idx = state.fcIndex[state.subject] || 0;
+      if (idx >= list.length) idx = 0;
+      state.fcIndex[state.subject] = idx;
+      const fc = list[idx];
+      const isMastered = Boolean(state.masteredFc[fc.id]);
+      const pct = Math.round(((idx + 1) / list.length) * 100);
+
+      ws.innerHTML = `
+        <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="q-header">
+          <span class="q-tag">Thẻ ${idx + 1} / ${list.length}</span>
+          <span>${isMastered ? "✅ Đã thuộc" : "⏳ Đang ôn"}</span>
+        </div>
+        <div id="fcScene" class="flashcard-scene ${fcFlipped ? "flipped" : ""}" tabindex="0" role="button" aria-label="Nhấn để lật thẻ">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-label">Mặt trước · Khái niệm / Câu hỏi</div>
+              <div class="fc-body">${fc.front}</div>
+              <div class="fc-hint">Chạm vào thẻ (hoặc nhấn phím Space) để lật xem đáp án</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-label">Mặt sau · Công thức / Lý thuyết nhanh</div>
+              <div class="fc-body">${fc.back}</div>
+              <div class="fc-hint">Chạm lại để quay về mặt trước</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <button id="prevFc" class="btn" type="button" ${idx === 0 ? "disabled" : ""}>← Thẻ trước</button>
+          <button id="markFc" class="btn ${isMastered ? "" : "btn-success"}" type="button">
+            ${isMastered ? "Bỏ đánh dấu đã thuộc" : "✓ Đánh dấu đã thuộc"}
+          </button>
+          <button id="nextFc" class="btn btn-primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>Thẻ tiếp →</button>
+        </div>
+      `;
+
+      const scene = document.getElementById("fcScene");
+      const flip = () => {
+        fcFlipped = !fcFlipped;
+        scene.classList.toggle("flipped", fcFlipped);
+      };
+      scene.addEventListener("click", flip);
+      scene.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          flip();
+        }
+      });
+
+      document.getElementById("prevFc").addEventListener("click", () => {
+        state.fcIndex[state.subject] = Math.max(0, idx - 1);
+        fcFlipped = false;
+        saveState();
+        renderWorkspace();
+      });
+      document.getElementById("nextFc").addEventListener("click", () => {
+        state.fcIndex[state.subject] = Math.min(list.length - 1, idx + 1);
+        fcFlipped = false;
+        saveState();
+        renderWorkspace();
+      });
+      document.getElementById("markFc").addEventListener("click", () => {
+        if (state.masteredFc[fc.id]) delete state.masteredFc[fc.id];
+        else state.masteredFc[fc.id] = true;
+        saveState();
+        renderHero();
+        renderModeBar();
+        renderWorkspace();
+      });
+    }
+
+    /* ---------------------- 3. LÝ THUYẾT & MẸO 9+ ---------------------- */
+    function renderTheory(ws) {
+      const s = DATA[state.subject];
+      ws.innerHTML = `
+        <div class="theory-grid">
+          ${s.theory.map((sec, i) => `
+            <div class="theory-section">
+              <h3><span class="theory-num">${i + 1}</span><span>${escapeHtml(sec.title)}</span></h3>
+              <ul>
+                ${sec.items.map((it) => `<li>${it}</li>`).join("")}
+              </ul>
+              ${sec.formula ? `<div class="formula-box">${sec.formula}</div>` : ""}
+            </div>`).join("")}
+          <div class="tips-box">
+            <h3>🎯 Mẹo ôn & làm bài đạt 9.0+ môn ${escapeHtml(s.name)}</h3>
+            <ul>
+              ${s.tips.map((t) => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------------- 4. LUYỆN CODE C/C++ ---------------------- */
+    function normalizeOut(str) {
+      return String(str || "")
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n");
+    }
+
+    function buildDiffHtml(expected, actual) {
+      const exp = normalizeOut(expected);
+      const act = normalizeOut(actual);
+      const expLines = exp.split("\n");
+      const actLines = act.split("\n");
+      const maxLen = Math.max(expLines.length, actLines.length);
+
+      let matches = 0;
+      const rows = [];
+      for (let i = 0; i < maxLen; i++) {
+        const e = expLines[i] !== undefined ? expLines[i] : "";
+        const a = actLines[i] !== undefined ? actLines[i] : "";
+        const ok = expLines[i] !== undefined && actLines[i] !== undefined && e === a;
+        if (ok) matches++;
+        rows.push(`
+          <tr class="${ok ? "row-match" : "row-miss"}">
+            <td>${i + 1}</td>
+            <td>${escapeHtml(e)}</td>
+            <td>${escapeHtml(a)}</td>
+            <td>${ok ? "✅ Khớp" : "❌ Lệch"}</td>
+          </tr>`);
+      }
+
+      const exactPass = exp === act;
+      const simPct = maxLen ? Math.round((matches / maxLen) * 100) : 100;
+
+      return {
+        exactPass,
+        html: `
+          <div class="diff-result">
+            <div class="diff-header ${exactPass ? "pass" : "fail"}">
+              <span>${exactPass ? "🎉 KHỚP 100% — Đạt yêu cầu bài tập!" : `⚠️ Chưa khớp hoàn toàn (${matches}/${maxLen} dòng giống nhau · ${simPct}%)`}</span>
+              <span>${exactPass ? "PASS" : "CHECK DIFF"}</span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th style="width:46px">Dòng</th>
+                    <th>Kết quả cần xuất ra</th>
+                    <th>Kết quả code của bạn</th>
+                    <th style="width:82px">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody>${rows.join("")}</tbody>
+              </table>
+            </div>
+          </div>`
+      };
+    }
+
+    // Bộ mô phỏng siêu nhẹ: trích xuất output trực tiếp cho 4 bài mẫu nếu user chạy thử code chuẩn
+    function simulateSimpleCpp(code, lab) {
+      const cleaned = code.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+      if (lab.id === "lab-1") {
+        if (/a\[i\]\s*%\s*2\s*==\s*0/.test(cleaned) && /sum\s*\+=\s*a\[i\]/.test(cleaned) && /cnt\s*\+\+/.test(cleaned)) {
+          return "Tong chan: 24\nSo luong: 3";
+        }
+        if (/int\s+n\s*=\s*6,\s*sum\s*=\s*0,\s*cnt\s*=\s*0/.test(cleaned) && !/sum\s*\+=/.test(cleaned)) {
+          return "Tong chan: 0\nSo luong: 0";
+        }
+      }
+      if (lab.id === "lab-2" && /n\s*\*\s*gt\s*\(\s*n\s*-\s*1\s*\)/.test(cleaned)) {
+        return "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120";
+      }
+      if (lab.id === "lab-3" && /tmp\s*=\s*\*x/.test(cleaned) && /\*x\s*=\s*\*y/.test(cleaned) && /\*y\s*=\s*tmp/.test(cleaned) && /swapPtr\s*\(\s*&a\s*,\s*&b\s*\)/.test(cleaned)) {
+        return "Truoc: 15 27\nSau: 27 15";
+      }
+      if (lab.id === "lab-4" && /for\s*\(\s*int\s+i\s*=\s*1/.test(cleaned) && /for\s*\(\s*int\s+j\s*=\s*1;\s*j\s*<=\s*i/.test(cleaned)) {
+        return "1\n1 2\n1 2 3\n1 2 3 4";
+      }
+      if (lab.id === "lab-5" && /isPrime/.test(cleaned) && /x\s*%\s*i\s*==\s*0/.test(cleaned)) {
+        return "2 7 11 17";
+      }
+      if (lab.id === "lab-6" && /while\s*\(\s*l\s*<\s*r\s*\)/.test(cleaned) && /l\+\+/.test(cleaned)) {
+        return "25 20 15 10 5";
+      }
+      if (lab.id === "lab-7" && /memo\[n\]/.test(cleaned) && /fib\(n\s*-\s*1\)/.test(cleaned)) {
+        return "0 1 1 2 3 5 8 13\nF(7) = 13";
+      }
+      return null;
+    }
+
+    function renderCodeLab(ws) {
+      const labs = DATA.ktlt.codingLabs || [];
+      let lab = labs.find((l) => l.id === state.labId) || labs[0];
+      state.labId = lab.id;
+
+      const userCode = state.labCode[lab.id] !== undefined ? state.labCode[lab.id] : lab.starterCode;
+      const userOut = state.labOutput[lab.id] !== undefined ? state.labOutput[lab.id] : "";
+
+      ws.innerHTML = `
+        <div class="lab-selector">
+          ${labs.map((l) => `
+            <button class="lab-pill ${l.id === lab.id ? "active" : ""} ${state.labDone[l.id] ? "done" : ""}" type="button" data-lab="${l.id}">
+              ${escapeHtml(l.title)}
+            </button>`).join("")}
+        </div>
+
+        <div class="theory-section" style="margin-bottom:14px">
+          <h3 style="margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="diff-badge ${levelMeta(lab.level || 1).cls}">${levelMeta(lab.level || 1).label}</span>
+            <span>${escapeHtml(lab.title)}</span>
+          </h3>
+          <div style="font-size:14px">${lab.prompt}</div>
+        </div>
+
+        <div class="lab-panel" style="margin-bottom:12px">
+          <div class="lab-label">
+            <span>Code C/C++ của bạn</span>
+            <span style="display:flex;gap:6px">
+              <button id="copyCodeBtn" class="toggle-btn" type="button">Sao chép code</button>
+              <button id="toggleSolBtn" class="toggle-btn" type="button">${showLabSolution ? "Ẩn code mẫu" : "Xem code mẫu"}</button>
+            </span>
+          </div>
+          <textarea id="labCodeArea" class="code-input" spellcheck="false">${escapeHtml(userCode)}</textarea>
+        </div>
+
+        ${showLabSolution ? `
+          <div style="margin-bottom:14px">
+            <div class="lab-label" style="margin-bottom:6px"><span>Code mẫu chuẩn (Highlight.js)</span></div>
+            <div class="q-code-wrap"><pre><code class="language-cpp">${escapeHtml(lab.solutionCode)}</code></pre></div>
+          </div>` : ""}
+
+        <div class="lab-grid">
+          <div class="lab-panel">
+            <div class="lab-label"><span>Kết quả cần xuất ra (Expected Output)</span></div>
+            <div class="expected-pre">${escapeHtml(lab.expectedOutput)}</div>
+          </div>
+          <div class="lab-panel">
+            <div class="lab-label">
+              <span>Kết quả code của bạn xuất ra</span>
+              <span class="muted-note">Dán từ compiler hoặc bấm Chạy mô phỏng</span>
+            </div>
+            <textarea id="labOutArea" class="output-input" placeholder="Dán output từ Dev-C++ / VS Code / online compiler vào đây..." spellcheck="false">${escapeHtml(userOut)}</textarea>
+          </div>
+        </div>
+
+        <div class="nav-footer" style="flex-wrap:wrap">
+          <button id="simRunBtn" class="btn" type="button">▶ Chạy mô phỏng nhanh</button>
+          <button id="compareBtn" class="btn btn-primary" type="button">⚖️ So sánh kết quả</button>
+          <button id="resetLabBtn" class="btn" type="button">↺ Đặt lại bài</button>
+        </div>
+
+        <div id="diffContainer">${lastDiffHtml}</div>
+        <p class="muted-note" style="margin:12px 0 0">
+          Lưu ý: Trình duyệt không có trình biên dịch g++ trực tiếp. Nút <strong>Chạy mô phỏng</strong> kiểm tra nhanh logic các bài mẫu; để chính xác tuyệt đối với mọi code tùy biến, bạn hãy dán output thực tế từ Dev-C++ / VS Code rồi bấm <strong>So sánh kết quả</strong>.
+        </p>
+      `;
+
+      ws.querySelectorAll(".lab-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.labId = pill.dataset.lab;
+          lastDiffHtml = "";
+          showLabSolution = false;
+          saveState();
+          renderWorkspace();
+        });
+      });
+
+      const codeArea = document.getElementById("labCodeArea");
+      const outArea = document.getElementById("labOutArea");
+
+      codeArea.addEventListener("input", () => {
+        state.labCode[lab.id] = codeArea.value;
+        saveState();
+      });
+
+      outArea.addEventListener("input", () => {
+        state.labOutput[lab.id] = outArea.value;
+        saveState();
+      });
+
+      document.getElementById("copyCodeBtn").addEventListener("click", () => copyText(codeArea.value));
+
+      document.getElementById("toggleSolBtn").addEventListener("click", () => {
+        showLabSolution = !showLabSolution;
+        renderWorkspace();
+      });
+
+      document.getElementById("simRunBtn").addEventListener("click", () => {
+        const sim = simulateSimpleCpp(codeArea.value, lab);
+        if (sim !== null) {
+          outArea.value = sim;
+          state.labOutput[lab.id] = sim;
+          saveState();
+          showToast("Đã chạy mô phỏng và điền kết quả!");
+        } else {
+          showToast("Hãy dán kết quả từ compiler (Dev-C++ / VS Code) để so sánh chính xác.");
+        }
+      });
+
+      document.getElementById("compareBtn").addEventListener("click", () => {
+        const diff = buildDiffHtml(lab.expectedOutput, outArea.value);
+        lastDiffHtml = diff.html;
+        document.getElementById("diffContainer").innerHTML = lastDiffHtml;
+        if (diff.exactPass) {
+          state.labDone[lab.id] = true;
+          saveState();
+          ws.querySelectorAll(".lab-pill").forEach((p) => {
+            if (p.dataset.lab === lab.id) p.classList.add("done");
+          });
+          showToast("Chính xác 100%! Đã lưu hoàn thành.");
+        }
+      });
+
+      document.getElementById("resetLabBtn").addEventListener("click", () => {
+        state.labCode[lab.id] = lab.starterCode;
+        state.labOutput[lab.id] = "";
+        delete state.labDone[lab.id];
+        lastDiffHtml = "";
+        saveState();
+        renderWorkspace();
+        showToast("Đã đặt lại bài tập");
+      });
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderTabs();
+      renderHero();
+      renderModeBar();
+      renderWorkspace();
+    }
+
+    // Event bindings toàn cục
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("modalCancel").addEventListener("click", closeModal);
+    document.getElementById("modalOk").addEventListener("click", () => {
+      const fn = pendingModalAction;
+      closeModal();
+      if (typeof fn === "function") fn();
+    });
+    document.getElementById("confirmModal").addEventListener("click", (e) => {
+      if (e.target.id === "confirmModal") closeModal();
+    });
+
+    // Khởi chạy sau khi DOM và CDN defer tải xong
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+    window.addEventListener("load", () => {
+      renderRich(document.getElementById("workspace"));
+    });
+  </script>
+</body>
+</html>
